@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>เกมโชว์ หลักฐานทางประวัติศาสตร์ไทย — เว็บการสอนของครู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Sarabun", Tahoma, sans-serif; min-height: 100vh; color: #f8fafc;
+    background: radial-gradient(circle at top, #4c1d95 0%, #1e1b4b 45%, #0f172a 100%); }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 14px 24px; background: linear-gradient(90deg, #f59e0b, #ef4444, #8b5cf6); box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+  header h1 { margin: 0; font-size: 22px; text-shadow: 0 2px 4px rgba(0,0,0,.3); }
+  header a { color: #fff; font-weight: 700; margin-right: 12px; text-decoration: none; background: rgba(0,0,0,.2); padding: 4px 10px; border-radius: 999px; font-size: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 24px 4px; }
+  .tabs button { background: rgba(255,255,255,.1); color: #fff; border: 2px solid rgba(255,255,255,.15); }
+  .tabs button.on { background: #facc15; color: #1e1b4b; border-color: #fde68a; }
+  main { padding: 10px 24px 40px; }
+  .card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 18px; padding: 18px; margin-bottom: 16px; backdrop-filter: blur(6px); }
+  .card h3 { margin: 0 0 10px; font-size: 19px; color: #fde68a; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  button { font-family: inherit; cursor: pointer; border: 0; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 15px; background: #22d3ee; color: #0f172a; transition: transform .08s, opacity .2s; }
+  button:active { transform: translateY(2px); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.ghost { background: rgba(255,255,255,.15); color: #fff; }
+  button.danger { background: #f43f5e; color: #fff; }
+  button.big-btn { font-size: 20px; padding: 14px 28px; background: linear-gradient(90deg, #f59e0b, #ef4444); color: #fff; box-shadow: 0 6px 0 #9a3412; }
+  button.big-btn:active { box-shadow: 0 2px 0 #9a3412; }
+  input, select, textarea { font-family: inherit; font-size: 16px; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.3); background: rgba(15,23,42,.6); color: #fff; }
+  select option { color: #0f172a; }
+  textarea { width: 100%; }
+  .hint { color: #cbd5e1; font-size: 14px; margin: 4px 0; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .row input { flex: 1; min-width: 160px; }
+  .panel { display: none; }
+  .panel.on { display: block; }
+  .stu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .stu { background: rgba(255,255,255,.1); border-radius: 12px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; }
+  .stu .no { background: #facc15; color: #1e1b4b; border-radius: 8px; padding: 2px 8px; font-weight: 800; min-width: 36px; text-align: center; }
+  .stu .x { margin-left: auto; background: transparent; color: #fda4af; padding: 0 6px; font-size: 18px; }
+  .roll { font-size: 120px; font-weight: 800; color: #facc15; text-shadow: 0 6px 0 #b45309; line-height: 1.1; min-height: 130px; }
+  .rollName { font-size: 28px; font-weight: 700; margin: 10px 0 18px; min-height: 40px; }
+  .num-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
+  .num { background: rgba(255,255,255,.12); border-radius: 12px; padding: 10px 0; text-align: center; font-weight: 700; transition: all .2s; }
+  .num.used { background: #475569; opacity: .45; text-decoration: line-through; }
+  .num.cur { background: #facc15; color: #1e1b4b; transform: scale(1.12); }
+  .board { list-style: none; padding: 0; margin: 0; }
+  .board li { font-size: 18px; padding: 8px 4px; border-bottom: 1px dashed rgba(255,255,255,.2); }
+  .log li { font-size: 15px; color: #e2e8f0; padding: 3px 0; list-style: none; }
+  .group-grid, .score-grid, .team-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .gcard { background: linear-gradient(160deg, rgba(255,255,255,.18), rgba(255,255,255,.05)); border-radius: 18px; padding: 14px; border: 2px solid rgba(255,255,255,.2); transition: all .25s; }
+  .gcard.hot { border-color: #facc15; box-shadow: 0 0 0 5px rgba(250,204,21,.35); transform: scale(1.03); }
+  .gcard h3 { margin: 0 0 6px; color: #fff; font-size: 19px; }
+  .gname { width: 100%; font-weight: 700; margin-bottom: 6px; }
+  .gscore { font-size: 46px; font-weight: 800; color: #facc15; line-height: 1.1; }
+  .members { list-style: none; padding: 0; margin: 8px 0 0; }
+  .members li { padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,.15); font-size: 15px; }
+  .members li b { color: #facc15; margin-right: 4px; }
+  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .btn-row button { padding: 6px 10px; font-size: 14px; }
+  .tag { display: inline-block; background: #facc15; color: #1e1b4b; padding: 2px 10px; border-radius: 999px; font-weight: 800; font-size: 13px; }
+  .qcard h2 { font-size: 26px; line-height: 1.45; margin: 12px 0; }
+  .qimg { max-height: 240px; max-width: 100%; border-radius: 14px; display: block; margin: 0 auto 10px; background: #fff; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 16px; }
+  .choice { background: rgba(255,255,255,.12); border-radius: 14px; padding: 12px 14px; font-size: 18px; border: 2px solid transparent; }
+  .choice.ok { background: #16a34a; border-color: #bbf7d0; }
+  .timer { width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 10px;
+    background: conic-gradient(#facc15 360deg, rgba(255,255,255,.1) 0deg); }
+  .timer > div { width: 102px; height: 102px; border-radius: 50%; background: #1e1b4b; display: grid; place-items: center; font-size: 46px; font-weight: 800; }
+  .timer.warn > div { color: #fb7185; animation: pulse .5s infinite alternate; }
+  @keyframes pulse { to { transform: scale(1.08); } }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .form-grid input, .form-grid select { width: 100%; }
+  .form-grid .full { grid-column: 1 / -1; }
+  @media (max-width: 800px) {
+    .grid2, .choices, .form-grid { grid-template-columns: 1fr; }
+    .roll { font-size: 84px; }
+    header h1 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🎯 เกมโชว์ หลักฐานทางประวัติศาสตร์ไทย</h1>
+    <div class="hint" id="headerInfo" style="color:#fff8"></div>
+  </div>
+  <div class="row" style="margin:0">
+    <label style="font-weight:700">ห้องเรียน:&nbsp;<select id="classSelect"></select></label>
+    <a href="/syllabus.html">ประมวลรายวิชา</a>
+    <a href="/self-study.html">เว็บเรียนด้วยตนเอง</a>
+    <a href="/classroom-test.html">ข้อสอบ</a>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="class" class="on">🏫 ห้องเรียนและรายชื่อ</button>
+  <button data-tab="draw">🎲 สุ่มเลขที่</button>
+  <button data-tab="groups">👥 สุ่มกลุ่ม</button>
+  <button data-tab="scores">🏆 คะแนนกลุ่ม</button>
+  <button data-tab="game">🎤 เกมคำถามชิงคะแนน</button>
+</nav>
+
+<main>
+
+  <!-- ============ TAB: CLASS ============ -->
+  <section class="panel on" id="tab-class">
+    <div class="grid2">
+      <div class="card">
+        <h3>จัดการห้องเรียน</h3>
+        <p class="hint">สอนได้หลายห้อง แต่ละห้องมีรายชื่อ กลุ่ม และคะแนนแยกกัน</p>
+        <div class="row"><input id="newClassName" placeholder="ชื่อห้องใหม่ เช่น ม.4/2" /><button id="btnAddClass">+ เพิ่มห้องเรียน</button></div>
+        <div class="row"><input id="renameClass" placeholder="เปลี่ยนชื่อห้องปัจจุบัน" /><button id="btnRenameClass" class="ghost">เปลี่ยนชื่อ</button></div>
+        <div class="row"><button id="btnDeleteClass" class="danger">🗑 ลบห้องนี้</button><button id="btnSample" class="ghost">โหลดรายชื่อตัวอย่าง</button></div>
+      </div>
+      <div class="card">
+        <h3>นำเข้ารายชื่อนักเรียน</h3>
+        <p class="hint">วางรายชื่อ 1 บรรทัดต่อ 1 คน (คัดลอกจาก Excel หรือ Google Classroom ได้เลย) เลขที่จะกำหนดตามลำดับ 1, 2, 3, ...</p>
+        <textarea id="stuInput" rows="7" placeholder="เช่น&#10;กมลวรรณ มีสุข&#10;ณัฐพล แก้วใส&#10;ธนวัฒน์ ใจงาม"></textarea>
+        <div class="row"><button id="btnReplace">แทนที่รายชื่อทั้งหมด</button><button id="btnAppend" class="ghost">เพิ่มต่อท้าย</button></div>
+        <div class="row"><input id="oneName" placeholder="เพิ่มทีละคน แล้วกด Enter" /><button id="btnOne" class="ghost">+ เพิ่ม</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>รายชื่อในห้อง <span id="stuCount"></span></h3>
+      <div id="stuList" class="stu-grid"></div>
+      <p class="hint">หมายเหตุ: การเพิ่ม/ลบรายชื่อจะล้างประวัติการสุ่มเลขที่และสมาชิกกลุ่มของห้องนี้ (คะแนนกลุ่มยังอยู่)</p>
+    </div>
+  </section>
+
+  <!-- ============ TAB: DRAW NUMBER ============ -->
+  <section class="panel" id="tab-draw">
+    <div class="card" style="text-align:center">
+      <div class="hint">สุ่มเลขที่ — ไม่ซ้ำกันจนกว่าจะครบทุกเลข</div>
+      <div id="rollNo" class="roll">--</div>
+      <div id="rollName" class="rollName">กดปุ่มเพื่อเริ่มสุ่ม</div>
+      <button id="btnDraw" class="big-btn">🎲 สุ่มเลขที่</button>
+      <p>เหลือ <b id="remainCount">0</b> เลข · สุ่มแล้ว <b id="drawnCount">0</b> เลข</p>
+      <button id="btnResetDraw" class="ghost">🔄 เริ่มรอบการสุ่มใหม่</button>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>ตารางเลขที่</h3><div id="numGrid" class="num-grid"></div></div>
+      <div class="card"><h3>ประวัติการสุ่ม</h3><ol id="drawHistory" class="board"></ol></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: GROUPS ============ -->
+  <section class="panel" id="tab-groups">
+    <div class="card">
+      <h3>สุ่มแบ่งกลุ่ม</h3>
+      <div class="row">
+        <select id="groupMode">
+          <option value="count">แบ่งตามจำนวนกลุ่ม</option>
+          <option value="size">แบ่งตามจำนวนคนต่อกลุ่ม</option>
+        </select>
+        <input id="groupValue" type="number" min="1" value="4" style="max-width:120px; flex:0 0 120px" />
+        <button id="btnShuffle" class="big-btn" style="font-size:17px; padding:10px 20px">🔀 สุ่มแบ่งกลุ่ม</button>
+      </div>
+      <p class="hint">ชื่อกลุ่มและคะแนนจะคงอยู่ตามลำดับกลุ่ม (กลุ่ม 1, 2, ...) แม้จะสุ่มสมาชิกใหม่ — แก้ชื่อกลุ่มได้ที่การ์ดด้านล่าง</p>
+    </div>
+    <div id="groupCards" class="group-grid"></div>
+  </section>
+
+  <!-- ============ TAB: SCORES ============ -->
+  <section class="panel" id="tab-scores">
+    <div class="grid2">
+      <div class="card">
+        <h3>ให้คะแนนกลุ่ม</h3>
+        <div id="scoreCards" class="score-grid"></div>
+        <div class="row"><button id="btnResetScore" class="danger">รีเซ็ตคะแนนทุกกลุ่ม</button></div>
+      </div>
+      <div class="card">
+        <h3>🏆 กระดานอันดับ</h3>
+        <ol id="leaderboard" class="board"></ol>
+        <h3 style="margin-top:18px">บันทึกล่าสุด</h3>
+        <ul id="scoreLog" class="log"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB: GAME ============ -->
+  <section class="panel" id="tab-game">
+    <div class="card row" style="justify-content:space-between; margin-top:0">
+      <div class="row" style="margin:0">
+        <label style="font-weight:700">หมวดคำถาม:&nbsp;
+          <select id="unitFilter">
+            <option value="all">ทุกหมวด</option>
+            <option value="1">หน่วยที่ 1 หลักฐาน</option>
+            <option value="2">หน่วยที่ 2 ก่อนสุโขทัย</option>
+            <option value="3">หน่วยที่ 3 สถาบันพระมหากษัตริย์</option>
+            <option value="4">หน่วยที่ 4 บุคคลและศิลปวัฒนธรรม</option>
+            <option value="5">หน่วยที่ 5 ภูมิปัญญาปัจจุบัน</option>
+            <option value="6">หน่วยที่ 6 การอนุรักษ์</option>
+          </select>
+        </label>
+        <span id="qCounter" class="hint"></span>
+      </div>
+      <button id="btnResetUsed" class="ghost">♻ เริ่มคลังคำถามใหม่ (หมวดนี้)</button>
+    </div>
+
+    <div class="grid2" style="grid-template-columns: 2fr 1fr">
+      <div class="card qcard">
+        <div id="qUnit"></div>
+        <img id="qImg" class="qimg" alt="ภาพประกอบคำถาม" style="display:none" />
+        <h2 id="qText">กดปุ่ม "สุ่มคำถาม" เพื่อเริ่มเกม</h2>
+        <div id="choices" class="choices"></div>
+        <div class="row" style="justify-content:center">
+          <button id="btnRandQ" class="big-btn">🎲 สุ่มคำถาม</button>
+          <button id="btnTimer">⏱ จับเวลา 20 วินาที</button>
+          <button id="btnReveal" class="ghost">💡 เฉลย</button>
+        </div>
+      </div>
+      <div class="card" style="text-align:center">
+        <h3>นับถอยหลัง</h3>
+        <div id="timer" class="timer"><div id="timerNum">20</div></div>
+        <div class="row" style="justify-content:center"><button id="btnTimerStop" class="ghost">หยุดเวลา</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>ทีมที่ตอบ</h3>
+      <div class="row" style="margin-top:0">
+        <button id="btnRandTeam">🎯 สุ่มทีมที่ได้ตอบ</button>
+        <span id="randTeamOut" class="tag" style="display:none"></span>
+      </div>
+      <div id="teamAnswer" class="team-row" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <h3>➕ เพิ่มคำถามของครูเอง</h3>
+      <div class="form-grid">
+        <select id="nUnit">
+          <option value="1">หน่วยที่ 1</option><option value="2">หน่วยที่ 2</option><option value="3">หน่วยที่ 3</option>
+          <option value="4">หน่วยที่ 4</option><option value="5">หน่วยที่ 5</option><option value="6">หน่วยที่ 6</option>
+        </select>
+        <select id="nImg">
+          <option value="">ไม่มีภาพประกอบ</option>
+          <option value="/images/inscription.png">ศิลาจารึก</option>
+          <option value="/images/ban-chiang.png">บ้านเชียง</option>
+          <option value="/images/dvaravati.png">ทวารวดี</option>
+          <option value="/images/ayutthaya.png">อยุธยา</option>
+          <option value="/images/palm-leaf.png">ใบลาน/เอกสาร</option>
+          <option value="/images/heritage.png">มรดกวัฒนธรรม</option>
+        </select>
+        <select id="nAns">
+          <option value="0">เฉลย: ก</option><option value="1">เฉลย: ข</option><option value="2">เฉลย: ค</option><option value="3">เฉลย: ง</option>
+        </select>
+        <input id="nText" class="full" placeholder="ข้อความคำถาม" />
+        <input id="nC0" placeholder="ตัวเลือก ก" /><input id="nC1" placeholder="ตัวเลือก ข" />
+        <input id="nC2" placeholder="ตัวเลือก ค" /><input id="nC3" placeholder="ตัวเลือก ง" />
+        <button id="btnAddQ" class="full">+ เพิ่มคำถาม</button>
+      </div>
+      <h3 style="margin-top:16px">คลังคำถาม (<span id="qTotal"></span> ข้อ)</h3>
+      <ol id="qList" class="board"></ol>
+      <div class="row"><button id="btnRestoreQ" class="ghost">คืนค่าคลังคำถามเริ่มต้น</button></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  const KEY = "teacher-gameshow-v1";
+  const TIMER_SEC = 20;
+  const UNIT_NAMES = {
+    1: "หน่วยที่ 1 หลักฐานทางประวัติศาสตร์",
+    2: "หน่วยที่ 2 ไทยสมัยก่อนสุโขทัย",
+    3: "หน่วยที่ 3 สถาบันพระมหากษัตริย์",
+    4: "หน่วยที่ 4 บุคคลสำคัญและศิลปวัฒนธรรม",
+    5: "หน่วยที่ 5 ภูมิปัญญาไทยในปัจจุบัน",
+    6: "หน่วยที่ 6 การอนุรักษ์และนำเสนอ"
+  };
+  const LABELS = ["ก", "ข", "ค", "ง"];
+  const SAMPLE = ["กมลวรรณ มีสุข", "ณัฐพล แก้วใส", "ธนวัฒน์ ใจงาม", "นภัสสร วงศ์ไทย", "ปภาวิน ศรีทอง", "พรรษา บุญมี",
+    "ภูวดล เพชรรัตน์", "มานิตา สุขสันต์", "รัชนก ดวงดี", "วิชญาดา อินทร์แก้ว", "ศุภกิจ สายชล", "อรุณี ทองคำ"];
+
+  const DEFAULT_QUESTIONS = [
+    { id: 1, unit: 1, q: "หลักฐานชั้นต้น (Primary Source) หมายถึงข้อใด?", choices: ["หลักฐานที่ผู้เขียนได้ฟังเล่าต่อกันมาหลายทอด", "หลักฐานที่เกิดขึ้นในยุคสมัยเดียวกับเหตุการณ์ หรือผู้เห็นเหตุการณ์โดยตรง", "หนังสือที่เขียนขึ้นใหม่โดยสรุปจากหนังสืออื่น", "ข้อมูลที่ค้นพบจากอินเทอร์เน็ต"], ans: 1, img: "" },
+    { id: 2, unit: 1, q: "ข้อใดเป็นหลักฐานที่ไม่เป็นลายลักษณ์อักษร?", choices: ["พงศาวดารอยุธยา", "จดหมายเหตุของลาลูแบร์", "เครื่องปั้นดินเผาบ้านเชียง", "จารึกวัดโพธิ์"], ans: 2, img: "" },
+    { id: 3, unit: 1, q: "การวิพากษ์หลักฐาน 'ภายนอก' มุ่งตรวจสอบเรื่องใด?", choices: ["ความเป็นของแท้และที่มาทางกายภาพของหลักฐาน", "ความรู้สึกของผู้เขียนขณะเขียน", "จำนวนหน้าของเอกสาร", "ความนิยมของหลักฐานในสังคม"], ans: 0, img: "" },
+    { id: 4, unit: 1, q: "ภาพใบลานในรูปเป็นหลักฐานประเภทใด?", choices: ["หลักฐานลายลักษณ์อักษร", "หลักฐานมุขปาฐะ", "โบราณสถาน", "ศิลปกรรมล้วน ๆ"], ans: 0, img: "/images/palm-leaf.png" },
+    { id: 5, unit: 2, q: "เครื่องปั้นดินเผาลายเขียนสีแดงค้นพบที่แหล่งโบราณคดีใด?", choices: ["ศรีเทพ", "บ้านเชียง", "พิมาย", "ไชยา"], ans: 1, img: "/images/ban-chiang.png" },
+    { id: 6, unit: 2, q: "ธรรมจักรศิลาและเสมาหินในภาพ เป็นหลักฐานของยุคใด?", choices: ["สุโขทัย", "ทวารวดี", "อยุธยา", "รัตนโกสินทร์"], ans: 1, img: "/images/dvaravati.png" },
+    { id: 7, unit: 2, q: "ศรีวิชัยมีบทบาทสำคัญด้านใด?", choices: ["การค้าทางทะเลระหว่างจีนกับอินเดีย", "การสร้างระบบศักดินาในกรุงเทพฯ", "การก่อสร้างเมืองเชียงใหม่", "การทำเหมืองทองคำในสุโขทัย"], ans: 0, img: "" },
+    { id: 8, unit: 2, q: "ปราสาทหินพิมาย ตั้งอยู่ในจังหวัดใด?", choices: ["นครราชสีมา", "สุรินทร์", "บุรีรัมย์", "ขอนแก่น"], ans: 0, img: "" },
+    { id: 9, unit: 3, q: "ศิลาจารึกหลักที่ 1 (พ่อขุนรามคำแหง) สร้างขึ้นในสมัยใด?", choices: ["ทวารวดี", "สุโขทัย", "อยุธยา", "ธนบุรี"], ans: 1, img: "/images/inscription.png" },
+    { id: 10, unit: 3, q: "วลี 'ในน้ำมีปลา ในนามีข้าว' ในจารึกสะท้อนแนวคิดใด?", choices: ["ความอุดมสมบูรณ์และความอยู่ดีกินดีของบ้านเมือง", "การทำสงครามขยายดินแดน", "การค้าทางทะเลกับชาติตะวันตก", "การรับศาสนาคริสต์เป็นศาสนาประจำชาติ"], ans: 0, img: "/images/inscription.png" },
+    { id: 11, unit: 3, q: "สนธิสัญญาเบาว์ริง (Bowring Treaty) ทำขึ้นในรัชกาลใด?", choices: ["รัชกาลที่ 1", "รัชกาลที่ 3", "รัชกาลที่ 4", "รัชกาลที่ 5"], ans: 2, img: "" },
+    { id: 12, unit: 3, q: "กฎหมายตราสามดวงรวบรวมขึ้นในสมัยใด?", choices: ["สุโขทัย", "ธนบุรี", "รัตนโกสินทร์ตอนต้น", "ทวารวดี"], ans: 2, img: "" },
+    { id: 13, unit: 3, q: "พระมหากษัตริย์พระองค์ใดทรงสังเกตการณ์สุริยุปราคาที่หัวหิน เมื่อ พ.ศ. 2411?", choices: ["รัชกาลที่ 2", "รัชกาลที่ 3", "รัชกาลที่ 4", "รัชกาลที่ 6"], ans: 2, img: "" },
+    { id: 14, unit: 4, q: "ยุทธหัตถีในสมัยสมเด็จพระนเรศวร ทรงชนะข้าศึกคือใคร?", choices: ["เขมร", "พม่า (พระมหาอุปราชา)", "ญวน", "โปรตุเกส"], ans: 1, img: "" },
+    { id: 15, unit: 4, q: "ชาวกรีกที่มีบทบาทสำคัญในราชสำนักอยุธยาสมัยสมเด็จพระนารายณ์คือใคร?", choices: ["คอนสแตนติน ฟอลคอน", "ฟรานซิส เดรก", "วาสโก ดา กามา", "เฟอร์ดินานด์ แมกเจลแลน"], ans: 0, img: "" },
+    { id: 16, unit: 4, q: "วัดไชยวัฒนาราม ตั้งอยู่ในจังหวัดใด?", choices: ["พระนครศรีอยุธยา", "สุโขทัย", "ลพบุรี", "สมุทรสาคร"], ans: 0, img: "/images/ayutthaya.png" },
+    { id: 17, unit: 4, q: "พระพุทธชินราช เป็นพระพุทธรูปสำคัญของศิลปะสมัยใด?", choices: ["สุโขทัย", "ทวารวดี", "รัตนโกสินทร์", "ลพบุรี"], ans: 0, img: "" },
+    { id: 18, unit: 4, q: "วัดพระศรีรัตนศาสดาราม (วัดพระแก้ว) สร้างขึ้นในรัชกาลใด?", choices: ["รัชกาลที่ 1", "รัชกาลที่ 3", "รัชกาลที่ 4", "รัชกาลที่ 5"], ans: 0, img: "" },
+    { id: 19, unit: 5, q: "โนรา ได้รับการขึ้นทะเบียนเป็นมรดกภูมิปัญญาทางวัฒนธรรมที่ไม่มีรูปธรรม โดยองค์กรใด?", choices: ["UNESCO", "ASEAN", "WHO", "FIFA"], ans: 0, img: "/images/heritage.png" },
+    { id: 20, unit: 5, q: "ข้อใดเป็นตัวอย่างภูมิปัญญาไทยด้านการแพทย์?", choices: ["การนวดแผนไทย", "การปลูกข้าวโพดหวาน", "การทำขนมปังกรอบ", "การเล่นฟุตบอล"], ans: 0, img: "/images/heritage.png" },
+    { id: 21, unit: 5, q: "แหล่งโบราณคดีบ้านเชียงได้รับการขึ้นทะเบียนเป็นมรดกโลกในปี พ.ศ. ใด?", choices: ["2535", "2504", "2550", "2411"], ans: 0, img: "/images/ban-chiang.png" },
+    { id: 22, unit: 6, q: "พ.ร.บ. ที่คุ้มครองโบราณสถาน โบราณวัตถุ และศิลปวัตถุของไทย ประกาศใช้ในปี พ.ศ. ใด?", choices: ["2504", "2411", "2475", "2530"], ans: 0, img: "" }
+  ];
+
+  const IMG_LIST = [["", "ไม่มีภาพ"], ["/images/inscription.png", "ศิลาจารึก"], ["/images/ban-chiang.png", "บ้านเชียง"],
+    ["/images/dvaravati.png", "ทวารวดี"], ["/images/ayutthaya.png", "อยุธยา"], ["/images/palm-leaf.png", "ใบลาน"], ["/images/heritage.png", "มรดกวัฒนธรรม"]];
+
+  // ---------- helpers ----------
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+  const nowTime = () => new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+  // ---------- sound (WebAudio, no files needed) ----------
+  let audioCtx = null;
+  function beep(freq = 880, dur = 0.2, type = "sine") {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type; o.frequency.value = freq; g.gain.value = 0.12;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch (e) { /* sound not available */ }
+  }
+  function fanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.2), i * 140)); }
+
+  // ---------- state ----------
+  function freshClass(name) { return { id: uid(), name, students: [], groups: [], drawn: [], log: [] }; }
+  function defaultState() {
+    const c = freshClass("ม.4/1");
+    return { classes: [c], activeId: c.id, questions: DEFAULT_QUESTIONS.map(q => ({ ...q })), usedQ: [] };
+  }
+  function loadState() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (s && Array.isArray(s.classes) && s.classes.length) return s;
+    } catch (e) { /* ignore */ }
+    return defaultState();
+  }
+  let state = loadState();
+  const ui = { timerLeft: TIMER_SEC, timerId: null, currentQ: null, revealed: false, marks: {}, pick: null };
+  let rolling = false;
+
+  function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); }
+  function cls() { return state.classes.find(c => c.id === state.activeId) || state.classes[0]; }
+
+  // ---------- header + class tab ----------
+  function renderHeader() {
+    const c = cls();
+    $("classSelect").innerHTML = state.classes.map(x => `<option value="${x.id}" ${x.id === c.id ? "selected" : ""}>${esc(x.name)}</option>`).join("");
+    $("headerInfo").textContent = `ห้อง ${c.name} · นักเรียน ${c.students.length} คน · ${c.groups.length} กลุ่ม · มี ${state.classes.length} ห้องในระบบ`;
+  }
+
+  function renderClassTab() {
+    const c = cls();
+    $("stuCount").textContent = `(${c.students.length} คน)`;
+    $("stuList").innerHTML = c.students.length
+      ? c.students.map((n, i) => `<div class="stu"><span class="no">${i + 1}</span><span>${esc(n)}</span><button class="x" data-i="${i}" title="ลบ">×</button></div>`).join("")
+      : `<p class="hint">ยังไม่มีรายชื่อ — วางรายชื่อด้านบนแล้วกด "แทนที่รายชื่อทั้งหมด"</p>`;
+    $("stuList").querySelectorAll(".x").forEach(b => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (!confirm(`ลบ "${c.students[i]}" ออกจากห้องนี้?`)) return;
+      c.students.splice(i, 1);
+      afterStudentChange(c);
+    });
+  }
+
+  function afterStudentChange(c) {
+    c.drawn = [];
+    c.groups.forEach(g => g.members = []);
+    saveState(); renderAll();
+  }
+
+  const parseNames = t => t.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+
+  $("btnAddClass").onclick = () => {
+    const name = $("newClassName").value.trim() || `ห้อง ${state.classes.length + 1}`;
+    const c = freshClass(name);
+    state.classes.push(c); state.activeId = c.id;
+    $("newClassName").value = "";
+    saveState(); renderAll();
+  };
+  $("btnRenameClass").onclick = () => {
+    const v = $("renameClass").value.trim(); if (!v) return;
+    cls().name = v; $("renameClass").value = "";
+    saveState(); renderAll();
+  };
+  $("btnDeleteClass").onclick = () => {
+    const c = cls();
+    if (!confirm(`ลบห้อง "${c.name}" และข้อมูลทั้งหมดของห้องนี้?`)) return;
+    state.classes = state.classes.filter(x => x.id !== c.id);
+    if (!state.classes.length) state.classes.push(freshClass("ห้องใหม่"));
+    state.activeId = state.classes[0].id;
+    saveState(); renderAll();
+  };
+  $("classSelect").onchange = e => { state.activeId = e.target.value; ui.currentQ = null; saveState(); renderAll(); };
+  $("btnReplace").onclick = () => {
+    const names = parseNames($("stuInput").value);
+    if (!names.length) return alert("กรุณาวางรายชื่ออย่างน้อย 1 คน");
+    cls().students = names; $("stuInput").value = "";
+    afterStudentChange(cls());
+  };
+  $("btnAppend").onclick = () => {
+    const names = parseNames($("stuInput").value);
+    if (!names.length) return;
+    cls().students.push(...names); $("stuInput").value = "";
+    afterStudentChange(cls());
+  };
+  const addOne = () => {
+    const v = $("oneName").value.trim(); if (!v) return;
+    cls().students.push(v); $("oneName").value = "";
+    afterStudentChange(cls());
+  };
+  $("btnOne").onclick = addOne;
+  $("oneName").addEventListener("keydown", e => { if (e.key === "Enter") addOne(); });
+  $("btnSample").onclick = () => {
+    if (cls().students.length && !confirm("จะแทนที่รายชื่อเดิมด้วยรายชื่อตัวอย่าง?")) return;
+    cls().students = SAMPLE.slice(); afterStudentChange(cls());
+  };
+
+  // ---------- draw number (no repeat) ----------
+  function showRoll(no, name) {
+    $("rollNo").textContent = no;
+    $("rollName").textContent = name || "";
+  }
+
+  function renderDraw() {
+    const c = cls(), n = c.students.length;
+    const last = c.drawn[c.drawn.length - 1];
+    $("remainCount").textContent = Math.max(0, n - c.drawn.length);
+    $("drawnCount").textContent = c.drawn.length;
+    $("numGrid").innerHTML = n
+      ? range(1, n).map(i => `<div class="num ${c.drawn.includes(i) ? "used" : ""} ${i === last ? "cur" : ""}">${i}</div>`).join("")
+      : `<p class="hint">ยังไม่มีรายชื่อนักเรียน</p>`;
+    $("drawHistory").innerHTML = c.drawn.map((no, k) => `<li>ครั้งที่ ${k + 1}: เลขที่ <b>${no}</b> — ${esc(c.students[no - 1] || "")}</li>`).join("")
+      || `<li class="hint">ยังไม่มีประวัติการสุ่ม</li>`;
+    if (!rolling) {
+      if (last) showRoll(last, c.students[last - 1]);
+      else { $("rollNo").textContent = "--"; $("rollName").textContent = "กดปุ่มเพื่อเริ่มสุ่ม"; }
+    }
+  }
+
+  $("btnDraw").onclick = () => {
+    if (rolling) return;
+    const c = cls(), n = c.students.length;
+    if (!n) return alert("ยังไม่มีรายชื่อนักเรียนในห้องนี้");
+    const pool = range(1, n).filter(i => !c.drawn.includes(i));
+    if (!pool.length) return alert("สุ่มครบทุกเลขแล้ว กดปุ่ม 'เริ่มรอบการสุ่มใหม่' เพื่อเริ่มใหม่");
+    const final = pool[Math.floor(Math.random() * pool.length)];
+    rolling = true; $("btnDraw").disabled = true;
+    const total = 24;
+    const step = t => {
+      if (t < total) {
+        const r = pool[Math.floor(Math.random() * pool.length)];
+        showRoll(r, c.students[r - 1]);
+        beep(500 + t * 15, 0.03);
+        setTimeout(() => step(t + 1), 40 + t * t * 0.25);
+      } else {
+        c.drawn.push(final); saveState();
+        rolling = false; $("btnDraw").disabled = false;
+        showRoll(final, c.students[final - 1]);
+        fanfare();
+        renderAll();
+      }
+    };
+    step(0);
+  };
+  $("btnResetDraw").onclick = () => {
+    if (!confirm("ล้างประวัติการสุ่มเลขที่ของห้องนี้ เพื่อเริ่มรอบใหม่?")) return;
+    cls().drawn = []; saveState(); renderAll();
+  };
+
+  // ---------- groups ----------
+  function renderGroups() {
+    const c = cls();
+    $("groupCards").innerHTML = c.groups.length
+      ? c.groups.map((g, gi) => `
+        <div class="gcard">
+          <input class="gname" data-gi="${gi}" value="${esc(g.name)}" />
+          <div class="gscore">${g.score}</div>
+          <div class="hint">คะแนนรวมของกลุ่ม</div>
+          <ul class="members">${g.members.map(m => `<li><b>${m.no}</b>${esc(m.name)}</li>`).join("") || '<li class="hint">ยังไม่มีสมาชิก</li>'}</ul>
+        </div>`).join("")
+      : `<div class="card"><p class="hint">ยังไม่มีกลุ่ม — เลือกรูปแบบการแบ่งและกด "สุ่มแบ่งกลุ่ม"</p></div>`;
+    $("groupCards").querySelectorAll(".gname").forEach(inp => inp.onchange = () => {
+      const gi = +inp.dataset.gi;
+      c.groups[gi].name = inp.value.trim() || `กลุ่ม ${gi + 1}`;
+      saveState(); renderAll();
+    });
+  }
+
+  $("btnShuffle").onclick = () => {
+    const c = cls(), n = c.students.length;
+    if (!n) return alert("ยังไม่มีรายชื่อนักเรียนในห้องนี้");
+    const v = Math.max(1, parseInt($("groupValue").value, 10) || 1);
+    const G = $("groupMode").value === "count" ? Math.min(v, n) : Math.ceil(n / Math.min(v, n));
+    const list = shuffle(c.students.map((name, i) => ({ no: i + 1, name })));
+    const buckets = Array.from({ length: G }, () => []);
+    list.forEach((s, i) => buckets[i % G].push(s));
+    c.groups = buckets.map((mem, i) => ({
+      name: c.groups[i] ? c.groups[i].name : `กลุ่ม ${i + 1}`,
+      score: c.groups[i] ? c.groups[i].score : 0,
+      members: mem.sort((a, b) => a.no - b.no)
+    }));
+    saveState(); renderAll();
+  };
+
+  // ---------- scores ----------
+  function addScore(gi, pts, reason) {
+    const c = cls(), g = c.groups[gi];
+    if (!g) return;
+    g.score += pts;
+    c.log.unshift(`${nowTime()} · ${g.name} ${pts > 0 ? "+" : ""}${pts} ${reason || ""}`);
+    c.log = c.log.slice(0, 50);
+    saveState(); renderAll();
+  }
+
+  function renderScores() {
+    const c = cls();
+    $("scoreCards").innerHTML = c.groups.length
+      ? c.groups.map((g, gi) => `
+        <div class="gcard">
+          <h3>${esc(g.name)}</h3>
+          <div class="gscore">${g.score}</div>
+          <div class="btn-row">
+            <button data-gi="${gi}" data-p="1">+1</button>
+            <button data-gi="${gi}" data-p="5">+5</button>
+            <button data-gi="${gi}" data-p="10">+10</button>
+            <button data-gi="${gi}" data-p="-5" class="danger">−5</button>
+          </div>
+        </div>`).join("")
+      : `<p class="hint">ยังไม่มีกลุ่ม — ไปที่แท็บ "สุ่มกลุ่ม" ก่อน</p>`;
+    $("scoreCards").querySelectorAll("button[data-gi]").forEach(b => b.onclick = () =>
+      addScore(+b.dataset.gi, +b.dataset.p, "(ให้คะแนนโดยครู)"));
+
+    const sorted = c.groups.map((g, gi) => ({ g, gi })).sort((a, b) => b.g.score - a.g.score);
+    const medals = ["🥇", "🥈", "🥉"];
+    $("leaderboard").innerHTML = sorted.map((x, i) => `
+      <li>${medals[i] || (i + 1) + "."} <b>${esc(x.g.name)}</b>
+        <span style="float:right;color:#facc15;font-weight:800">${x.g.score} คะแนน</span></li>`).join("")
+      || `<li class="hint">ยังไม่มีกลุ่ม</li>`;
+    $("scoreLog").innerHTML = c.log.map(l => `<li>${esc(l)}</li>`).join("") || `<li class="hint">ยังไม่มีบันทึก</li>`;
+  }
+
+  $("btnResetScore").onclick = () => {
+    const c = cls();
+    if (!c.groups.length) return;
+    if (!confirm("รีเซ็ตคะแนนของทุกกลุ่มในห้องนี้เป็น 0?")) return;
+    c.groups.forEach(g => g.score = 0);
+    c.log.unshift(`${nowTime()} · รีเซ็ตคะแนนทุกกลุ่ม`);
+    saveState(); renderAll();
+  };
+
+  // ---------- game show ----------
+  function qPool() {
+    const u = $("unitFilter").value;
+    return state.questions.filter(q => u === "all" || String(q.unit) === u);
+  }
+
+  function randomQuestion() {
+    const pool = qPool();
+    if (!pool.length) return alert("ไม่มีคำถามในหมวดนี้");
+    let avail = pool.filter(q => !state.usedQ.includes(q.id));
+    if (!avail.length) {
+      alert("ตอบครบทุกข้อในหมวดนี้แล้ว ระบบจะเริ่มคลังคำถามของหมวดนี้ใหม่");
+      const ids = pool.map(q => q.id);
+      state.usedQ = state.usedQ.filter(id => !ids.includes(id));
+      avail = pool;
+    }
+    const q = avail[Math.floor(Math.random() * avail.length)];
+    state.usedQ.push(q.id);
+    ui.currentQ = q; ui.revealed = false; ui.marks = {}; ui.pick = null;
+    saveState(); renderGame();
+    beep(660, 0.15);
+  }
+
+  function renderGame() {
+    const pool = qPool();
+    const used = pool.filter(q => state.usedQ.includes(q.id)).length;
+    $("qCounter").textContent = `หมวดนี้ ${pool.length} ข้อ · ใช้แล้ว ${used} ข้อ`;
+    const q = ui.currentQ;
+    if (!q) {
+      $("qUnit").innerHTML = "";
+      $("qImg").style.display = "none";
+      $("qText").textContent = 'กดปุ่ม "สุ่มคำถาม" เพื่อเริ่มเกม';
+      $("choices").innerHTML = "";
+    } else {
+      $("qUnit").innerHTML = `<span class="tag">${UNIT_NAMES[q.unit] || ""}</span>`;
+      if (q.img) { $("qImg").src = q.img; $("qImg").style.display = "block"; }
+      else $("qImg").style.display = "none";
+      $("qText").textContent = q.q;
+      $("choices").innerHTML = q.choices.map((t, i) =>
+        `<div class="choice ${ui.revealed && i === q.ans ? "ok" : ""}"><b>${LABELS[i]}.</b> ${esc(t)}</div>`).join("");
+    }
+    renderTeamAnswer();
+    renderQList();
+  }
+
+  function renderTeamAnswer() {
+    const c = cls(), el = $("teamAnswer");
+    if (!c.groups.length) { el.innerHTML = `<p class="hint">ยังไม่มีกลุ่ม/ทีม — ไปที่แท็บ "สุ่มกลุ่ม" ก่อน</p>`; return; }
+    el.innerHTML = c.groups.map((g, gi) => {
+      const m = ui.marks[gi];
+      return `<div class="gcard ${ui.pick === gi ? "hot" : ""}">
+        <h3>${esc(g.name)} <span class="tag">${g.score} แต้ม</span></h3>
+        <div class="btn-row">
+          <button data-gi="${gi}" data-ok="1" ${m ? "disabled" : ""}>${m === "ok" ? "✔ ตอบถูกแล้ว" : "✔ ถูก +10"}</button>
+          <button data-gi="${gi}" data-ok="0" class="danger" ${m ? "disabled" : ""}>${m === "no" ? "✘ ตอบผิดแล้ว" : "✘ ผิด −5"}</button>
+        </div></div>`;
+    }).join("");
+    el.querySelectorAll("button[data-gi]").forEach(b => b.onclick = () => {
+      const gi = +b.dataset.gi, ok = b.dataset.ok === "1";
+      ui.marks[gi] = ok ? "ok" : "no";
+      if (ok) fanfare(); else beep(180, 0.4, "sawtooth");
+      addScore(gi, ok ? 10 : -5, ok ? "(ตอบถูก)" : "(ตอบผิด)");
+    });
+  }
+
+  function renderQList() {
+    $("qTotal").textContent = state.questions.length;
+    $("qList").innerHTML = state.questions.map(q =>
+      `<li><span class="tag">ข้อ ${q.id}</span> ${esc(q.q)}
+        <button class="ghost" data-del="${q.id}" style="float:right;padding:3px 10px;font-size:13px">ลบ</button></li>`).join("");
+    $("qList").querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+      const id = +b.dataset.del;
+      if (!confirm(`ลบคำถามข้อ ${id}?`)) return;
+      state.questions = state.questions.filter(q => q.id !== id);
+      state.usedQ = state.usedQ.filter(x => x !== id);
+      saveState(); renderGame();
+    });
+  }
+
+  // timer
+  function updateTimer() {
+    const left = ui.timerLeft;
+    const deg = Math.max(0, left / TIMER_SEC) * 360;
+    $("timer").style.background = `conic-gradient(#facc15 ${deg}deg, rgba(255,255,255,.1) 0deg)`;
+    $("timer").classList.toggle("warn", left <= 5 && left > 0);
+    $("timerNum").textContent = left;
+  }
+  function stopTimer() { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; } }
+  function startTimer() {
+    stopTimer();
+    ui.timerLeft = TIMER_SEC; updateTimer(); beep(880, 0.2);
+    ui.timerId = setInterval(() => {
+      ui.timerLeft--;
+      if (ui.timerLeft > 0 && ui.timerLeft <= 5) beep(740, 0.12);
+      if (ui.timerLeft <= 0) { stopTimer(); beep(180, 0.9, "sawtooth"); }
+      updateTimer();
+    }, 1000);
+  }
+  $("btnTimer").onclick = startTimer;
+  $("btnTimerStop").onclick = stopTimer;
+
+  $("btnRandQ").onclick = randomQuestion;
+  $("btnReveal").onclick = () => {
+    if (!ui.currentQ) return;
+    ui.revealed = true; fanfare(); renderGame();
+  };
+  $("unitFilter").onchange = () => renderGame();
+  $("btnResetUsed").onclick = () => {
+    const ids = qPool().map(q => q.id);
+    state.usedQ = state.usedQ.filter(id => !ids.includes(id));
+    saveState(); renderGame();
+  };
+
+  $("btnRandTeam").onclick = () => {
+    const c = cls(), n = c.groups.length;
+    if (!n) return alert("ยังไม่มีกลุ่ม/ทีม");
+    const final = Math.floor(Math.random() * n);
+    const total = 14;
+    const step = t => {
+      const pick = t < total ? Math.floor(Math.random() * n) : final;
+      ui.pick = pick; renderTeamAnswer(); beep(600, 0.05);
+      if (t < total) setTimeout(() => step(t + 1), 60 + t * t * 0.9);
+      else {
+        const out = $("randTeamOut");
+        out.style.display = "inline-block";
+        out.textContent = `🎯 ทีมที่ได้ตอบ: ${c.groups[final].name}`;
+        fanfare();
+      }
+    };
+    step(0);
+  };
+
+  $("btnAddQ").onclick = () => {
+    const q = $("nText").value.trim();
+    const ch = [0, 1, 2, 3].map(i => $("nC" + i).value.trim());
+    if (!q || ch.some(x => !x)) return alert("กรุณากรอกคำถามและตัวเลือกให้ครบ 4 ข้อ");
+    const id = Math.max(0, ...state.questions.map(x => x.id)) + 1;
+    state.questions.push({ id, unit: +$("nUnit").value, q, choices: ch, ans: +$("nAns").value, img: $("nImg").value });
+    ["nText", "nC0", "nC1", "nC2", "nC3"].forEach(i => $(i).value = "");
+    saveState(); renderGame();
+  };
+  $("btnRestoreQ").onclick = () => {
+    if (!confirm("คืนค่าคลังคำถามเริ่มต้น? คำถามที่ครูเพิ่มเองจะหายไป")) return;
+    state.questions = DEFAULT_QUESTIONS.map(q => ({ ...q })); state.usedQ = [];
+    saveState(); renderGame();
+  };
+
+  // ---------- tabs ----------
+  function showTab(t) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "tab-" + t));
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+    if (t === "game") renderGame();
+  }
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+  // image select in add-question form (fallback labels)
+  $("nImg").innerHTML = IMG_LIST.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+
+  function renderAll() {
+    renderHeader();
+    renderClassTab();
+    renderDraw();
+    renderGroups();
+    renderScores();
+    renderGame();
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

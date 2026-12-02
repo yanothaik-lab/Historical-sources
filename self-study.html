@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>เรียนด้วยตนเอง — หลักฐานทางประวัติศาสตร์ในประเทศไทย (ส31261)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Sarabun", Tahoma, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.75; font-size: 17px; }
+  header { background: linear-gradient(120deg, #1e3a8a, #0f766e); color: #fff; padding: 18px 24px; position: sticky; top: 0; z-index: 20; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+  header .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 21px; }
+  header small { opacity: .85; }
+  header a { color: #fde68a; font-weight: 700; text-decoration: none; margin-left: 14px; }
+  .progress { height: 10px; background: rgba(255,255,255,.25); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+  .progress > div { height: 100%; background: linear-gradient(90deg, #fde68a, #f59e0b); width: 0; transition: width .4s; }
+  .layout { display: grid; grid-template-columns: 280px 1fr; gap: 22px; max-width: 1280px; margin: 22px auto; padding: 0 18px; }
+  aside { background: #fff; border-radius: 18px; padding: 14px; height: fit-content; position: sticky; top: 130px; box-shadow: 0 6px 20px rgba(15,23,42,.06); }
+  aside h2 { font-size: 15px; color: #64748b; margin: 6px 8px 8px; text-transform: none; }
+  .nav-btn { display: flex; width: 100%; text-align: left; align-items: center; gap: 10px; border: 0; background: transparent; padding: 10px 12px; border-radius: 12px; cursor: pointer; font: inherit; color: #0f172a; font-weight: 600; }
+  .nav-btn:hover { background: #f1f5f9; }
+  .nav-btn.on { background: #1e3a8a; color: #fff; }
+  .nav-btn .dot { width: 26px; height: 26px; border-radius: 50%; background: #e2e8f0; display: grid; place-items: center; font-size: 13px; flex: 0 0 26px; }
+  .nav-btn.done .dot { background: #22c55e; color: #fff; }
+  .nav-btn.on .dot { background: #fde68a; color: #1e3a8a; }
+  .nav-btn small { display: block; font-weight: 400; opacity: .75; font-size: 13px; }
+  main { background: #fff; border-radius: 18px; padding: 30px 36px; box-shadow: 0 6px 20px rgba(15,23,42,.06); min-height: 600px; }
+  main h2 { font-size: 26px; color: #1e3a8a; margin: 0 0 6px; }
+  main h3 { font-size: 20px; color: #0f766e; margin: 26px 0 8px; border-left: 5px solid #f59e0b; padding-left: 10px; }
+  main h4 { margin: 14px 0 4px; font-size: 17px; }
+  main p { margin: 8px 0; }
+  main ul { padding-left: 22px; }
+  .los { background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 14px; padding: 12px 18px; }
+  .los ul { margin: 6px 0; }
+  .figure { margin: 18px 0; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; background: #fff; }
+  .figure img { width: 100%; max-height: 360px; object-fit: contain; display: block; background: #f8fafc; }
+  .figure figcaption { padding: 8px 14px; font-size: 14px; color: #475569; background: #f8fafc; }
+  .terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+  .term { background: #fef9c3; border-radius: 12px; padding: 10px 12px; }
+  .term b { color: #854d0e; }
+  .think { background: #eef2ff; border-left: 6px solid #6366f1; border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+  .think b { color: #4338ca; }
+  .box { background: #f0fdf4; border-radius: 12px; padding: 12px 16px; margin: 12px 0; border: 1px solid #bbf7d0; }
+  .warn { background: #fff7ed; border-color: #fed7aa; }
+  table.cmp { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15.5px; }
+  table.cmp th, table.cmp td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.cmp th { background: #1e3a8a; color: #fff; }
+  .quiz { margin-top: 30px; border-top: 3px dashed #cbd5e1; padding-top: 18px; }
+  .quiz h3 { margin-top: 0; }
+  .qitem { background: #f8fafc; border-radius: 14px; padding: 14px 16px; margin: 12px 0; border: 1px solid #e2e8f0; }
+  .qitem p.q { font-weight: 700; margin: 0 0 8px; }
+  .opt { display: block; width: 100%; text-align: left; border: 2px solid #cbd5e1; background: #fff; padding: 9px 12px; border-radius: 10px; margin: 6px 0; cursor: pointer; font: inherit; color: #0f172a; }
+  .opt:hover:not([disabled]) { border-color: #6366f1; }
+  .opt.sel { border-color: #6366f1; background: #eef2ff; }
+  .opt.right { border-color: #16a34a; background: #dcfce7; }
+  .opt.wrong { border-color: #dc2626; background: #fee2e2; }
+  .opt[disabled] { cursor: default; }
+  .exp { font-size: 15px; color: #334155; margin-top: 6px; display: none; }
+  .exp.show { display: block; }
+  .btn { background: #1e3a8a; color: #fff; border: 0; border-radius: 12px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: #e2e8f0; color: #0f172a; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .result { font-size: 18px; font-weight: 700; margin-top: 12px; }
+  .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+  .sum-card { border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; }
+  .sum-card.pass { border-color: #86efac; background: #f0fdf4; }
+  .sum-card.fail { border-color: #fecaca; background: #fef2f2; }
+  .hero-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 16px; }
+  .footer-note { color: #64748b; font-size: 14px; margin-top: 18px; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; }
+    main { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <h1>📚 เรียนด้วยตนเอง: หลักฐานทางประวัติศาสตร์ในประเทศไทย</h1>
+      <small>รหัสวิชา ส31261 · ม.4 · ภาคเรียนที่ 1 ปีการศึกษา 2569</small>
+    </div>
+    <div>
+      <a href="/">หน้าแรก</a>
+      <a href="/syllabus.html">ประมวลรายวิชา</a>
+      <a href="/classroom-test.html">แบบทดสอบ/รายงาน</a>
+    </div>
+  </div>
+  <div class="progress"><div id="overallBar"></div></div>
+</header>
+
+<div class="layout">
+  <aside>
+    <h2>เนื้อหาทั้ง 6 หน่วย</h2>
+    <div id="nav"></div>
+    <div style="margin-top:10px">
+      <button class="nav-btn" id="navSummary"><span class="dot">★</span><span>สรุปผลการเรียนของฉัน</span></button>
+    </div>
+    <p class="footer-note">ระบบจะบันทึกความก้าวหน้าไว้ในเบราว์เซอร์นี้ (localStorage) เกณฑ์ผ่านแบบทดสอบท้ายหน่วย 60%</p>
+  </aside>
+
+  <main id="content"></main>
+</div>
+
+<script>
+(function () {
+  const PROG_KEY = "self-study-progress-v1";
+  const PASS = 0.6;
+
+  const UNITS = [
+    {
+      title: "หน่วยที่ 1 หลักฐานทางประวัติศาสตร์และวิธีการทางประวัติศาสตร์",
+      short: "หลักฐานและวิธีการทางประวัติศาสตร์",
+      los: ["อธิบายความหมายและประเภทของหลักฐานทางประวัติศาสตร์", "ระบุวิธีการทางประวัติศาสตร์ 5 ขั้นตอนได้"],
+      figures: [{ src: "/images/palm-leaf.png", cap: "ใบลานและเอกสารโบราณ — ตัวอย่างหลักฐานประเภทลายลักษณ์อักษร" }],
+      body: `
+        <h3>1. ประวัติศาสตร์และหลักฐานคืออะไร</h3>
+        <p><b>ประวัติศาสตร์</b> คือการศึกษาเรื่องราวของมนุษย์ในอดีตอย่างเป็นระบบ โดยอาศัย <b>หลักฐาน</b> เป็นฐานในการอธิบาย</p>
+        <p><b>หลักฐานทางประวัติศาสตร์</b> คือสิ่งที่มนุษย์ทำขึ้น บันทึกไว้ หรือหลงเหลืออยู่จากอดีต ซึ่งช่วยให้เราทราบว่าเหตุการณ์เกิดขึ้นอย่างไร เมื่อไร และเพราะเหตุใด</p>
+        <h3>2. ประเภทของหลักฐาน</h3>
+        <table class="cmp">
+          <tr><th>การแบ่ง</th><th>ประเภท</th><th>ตัวอย่างในประเทศไทย</th></tr>
+          <tr><td>ตามลักษณะ</td><td><b>ลายลักษณ์อักษร</b></td><td>จารึก พงศาวดาร จดหมายเหตุ เอกสาร ใบลาน</td></tr>
+          <tr><td>ตามลักษณะ</td><td><b>ไม่เป็นลายลักษณ์อักษร</b></td><td>โบราณวัตถุ โบราณสถาน ศิลปกรรม ประเพณี มุขปาฐะ (คำบอกเล่า)</td></tr>
+          <tr><td>ตามความใกล้ชิดกับเหตุการณ์</td><td><b>ชั้นต้น (Primary)</b></td><td>จดหมายที่ผู้เห็นเหตุการณ์เขียนเอง บันทึกร่วมสมัย</td></tr>
+          <tr><td>ตามความใกล้ชิดกับเหตุการณ์</td><td><b>ชั้นรอง (Secondary)</b></td><td>หนังสือประวัติศาสตร์ที่เขียนภายหลัง โดยอ้างอิงหลักฐานชั้นต้นอีกที</td></tr>
+        </table>
+        <div class="terms">
+          <div class="term"><b>มุขปาฐะ</b><br/>ข้อมูลที่ถ่ายทอดด้วยการบอกเล่าปากต่อปาก เช่น ตำนาน นิทาน</div>
+          <div class="term"><b>จดหมายเหตุ</b><br/>บันทึกเหตุการณ์ที่จดตามลำดับเวลา มักเขียนโดยชาวต่างประเทศในไทย</div>
+          <div class="term"><b>โบราณวัตถุ</b><br/>วัตถุที่มนุษย์สร้างหรือใช้ในอดีต เช่น เครื่องปั้นดินเผา เหรียญ</div>
+        </div>
+        <h3>3. วิธีการทางประวัติศาสตร์ 5 ขั้นตอน</h3>
+        <ol>
+          <li><b>กำหนดหัวข้อและตั้งคำถาม</b> เช่น "ทำไมบ้านเชียงจึงมีลวดลายเขียนสีแดง?"</li>
+          <li><b>รวบรวมหลักฐาน</b> จากทั้งหลักฐานชั้นต้นและชั้นรอง</li>
+          <li><b>วิพากษ์หลักฐาน</b> แบ่งเป็น <i>วิพากษ์ภายนอก</i> (ตรวจว่าเป็นของแท้และมาจากยุคใด) และ <i>วิพากษ์ภายใน</i> (ตรวจว่าเนื้อหาน่าเชื่อถือหรือไม่)</li>
+          <li><b>ตีความ</b> ประเมินความหมายและความสัมพันธ์ของข้อมูล</li>
+          <li><b>เรียบเรียงและนำเสนอ</b> อย่างเป็นเหตุเป็นผลและอ้างอิงแหล่งที่มา</li>
+        </ol>
+        <div class="think"><b>🤔 ลองคิด:</b> ถ้ามีคนอ้างว่า "เมื่อ 100 ปีก่อน มีเจ้าเมืองคนหนึ่งขี่ช้างข้ามแม่น้ำ" จากคำบอกเล่าของปู่ของเขา ควรวิพากษ์หลักฐานนี้อย่างไร?</div>
+        <div class="box warn"><b>⚠️ ข้อควรจำ:</b> หลักฐานชั้นต้นไม่ได้น่าเชื่อถือเสมอไป และหลักฐานชั้นรองก็มีประโยชน์เมื่อใช้อย่างมีวิจารณญาณ</div>
+      `,
+      terms: [["หลักฐานชั้นต้น", "หลักฐานที่เกิดขึ้นในยุคเดียวกับเหตุการณ์หรือจากผู้เห็นเหตุการณ์โดยตรง"], ["วิพากษ์ภายนอก", "ตรวจความเป็นของแท้และที่มาทางกายภาพ"], ["วิพากษ์ภายใน", "ตรวจความน่าเชื่อถือของเนื้อหา"]],
+      quiz: [
+        { q: "หลักฐานที่เกิดขึ้นในยุคเดียวกับเหตุการณ์ เรียกว่าอะไร?", c: ["หลักฐานชั้นต้น", "หลักฐานชั้นรอง", "หลักฐานมุขปาฐะ", "หลักฐานศิลปกรรม"], a: 0, e: "หลักฐานชั้นต้นคือหลักฐานที่เกิดร่วมสมัยหรือจากผู้เห็นเหตุการณ์โดยตรง" },
+        { q: "จารึกจัดเป็นหลักฐานประเภทใด?", c: ["ไม่เป็นลายลักษณ์อักษร", "ลายลักษณ์อักษร", "ศิลปกรรมล้วน", "มุขปาฐะ"], a: 1, e: "จารึกคือการบันทึกด้วยตัวอักษรบนวัสดุ จึงเป็นหลักฐานลายลักษณ์อักษร" },
+        { q: "การตรวจสอบว่าหลักฐานเป็นของแท้หรือไม่ เป็นขั้นตอนใด?", c: ["วิพากษ์ภายนอก", "ตีความ", "เรียบเรียง", "กำหนดหัวข้อ"], a: 0, e: "การวิพากษ์ภายนอกตรวจความเป็นของแท้และที่มา" },
+        { q: "คำบอกเล่าที่ถ่ายทอดปากต่อปาก เช่น ตำนานท้องถิ่น จัดเป็นอะไร?", c: ["มุขปาฐะ", "จดหมายเหตุ", "พงศาวดารฉบับหลวง", "โบราณสถาน"], a: 0, e: "มุขปาฐะคือข้อมูลที่ถ่ายทอดด้วยการบอกเล่า" }
+      ]
+    },
+    {
+      title: "หน่วยที่ 2 ไทยสมัยก่อนสุโขทัย",
+      short: "ยุคก่อนประวัติศาสตร์ ทวารวดี ศรีวิชัย ละโว้-ขอม",
+      los: ["อธิบายเรื่องราวทางประวัติศาสตร์สมัยก่อนสุโขทัยในดินแดนไทยโดยสังเขป"],
+      figures: [
+        { src: "/images/ban-chiang.png", cap: "เครื่องปั้นดินเผาลายเขียนสีแบบบ้านเชียง" },
+        { src: "/images/dvaravati.png", cap: "ธรรมจักรศิลาสมัยทวารวดี" }
+      ],
+      body: `
+        <h3>1. ยุคก่อนประวัติศาสตร์: บ้านเชียง</h3>
+        <p>แหล่งโบราณคดี<b>บ้านเชียง</b> จังหวัดอุดรธานี เป็นหลักฐานสำคัญของชุมชนยุคก่อนประวัติศาสตร์ที่รู้จักการทำ<b>เครื่องปั้นดินเผาลายเขียนสีแดง</b> และ<b>โลหะสำริด</b> ซึ่งแสดงว่าผู้คนมีการตั้งถิ่นฐานและการทำเกษตรมาเป็นเวลานาน แหล่งนี้ได้รับการขึ้นทะเบียนเป็นมรดกโลกทางวัฒนธรรมของ UNESCO เมื่อปี พ.ศ. 2535</p>
+        <h3>2. วัฒนธรรมทวารวดี (ราว พ.ศ. 1100–1600)</h3>
+        <p>ทวารวดีเป็นชุมชนที่รับวัฒนธรรมอินเดียผ่านพระพุทธศาสนาเถรวาท มีศูนย์กลางแถบลุ่มแม่น้ำท่าจีนและเจ้าพระยา (เช่น นครปฐม) หลักฐานสำคัญได้แก่</p>
+        <ul>
+          <li><b>ธรรมจักรศิลา</b> — สัญลักษณ์การแสดงธรรมครั้งแรกของพระพุทธเจ้า</li>
+          <li><b>เสมาหิน</b> — หินที่ใช้กำหนดเขตอุโบสถ</li>
+          <li><b>จารึกภาษาบาลีและสันสกฤต</b> และเหรียญเงินตรา</li>
+        </ul>
+        <h3>3. ศรีวิชัย: อาณาจักรการค้าทางทะเล</h3>
+        <p>ศรีวิชัยมีบทบาทเป็นศูนย์กลางการค้าทางทะเลระหว่างจีนกับอินเดียบริเวณช่องแคบมะละกา ทางภาคใต้ของไทยมีหลักฐานเช่น <b>พระบรมธาตุไชยา</b> (จังหวัดสุราษฎร์ธานี) ซึ่งแสดงอิทธิพลศิลปะศรีวิชัย</p>
+        <h3>4. ละโว้-ขอม: อิทธิพลเขมรในดินแดนไทย</h3>
+        <p>ในภาคอีสานและภาคกลางตอนบน มีปราสาทหินที่สร้างตามคติฮินดูและพุทธแบบเขมร เช่น <b>ปราสาทหินพิมาย</b> (นครราชสีมา) และ <b>ปราสาทเขาพนมรุ้ง</b> (บุรีรัมย์) พร้อมจารึกภาษาเขมรและสันสกฤต</p>
+        <h3>5. อาณาจักรภาคเหนือ</h3>
+        <p>เช่น <b>หริภุญไชย</b> (ลำพูน) ซึ่งเป็นรัฐของชาวมอญ มีการสืบทอดพุทธศาสนาและศิลปกรรมที่มีเอกลักษณ์ ก่อนจะถูกผนวกเข้ากับอาณาจักรล้านนาในภายหลัง</p>
+        <div class="think"><b>🤔 ลองคิด:</b> ทำไมนักโบราณคดีจึงต้องใช้หลักฐานหลายประเภท (เครื่องปั้นดินเผา โลหะ โครงกระดูก) ร่วมกันในการอธิบายสังคมยุคก่อนประวัติศาสตร์?</div>
+      `,
+      terms: [["บ้านเชียง", "แหล่งโบราณคดียุคก่อนประวัติศาสตร์ มีเครื่องปั้นดินเผาลายเขียนสีแดง"], ["ธรรมจักรศิลา", "สัญลักษณ์พระพุทธศาสนาสมัยทวารวดี"], ["ศรีวิชัย", "อาณาจักรการค้าทางทะเลแถบช่องแคบมะละกา"], ["ปราสาทหินพิมาย", "ศิลปะขอม/ละโว้-ขอม ที่นครราชสีมา"]],
+      quiz: [
+        { q: "เครื่องปั้นดินเผาลายเขียนสีแดงค้นพบที่แหล่งใด?", c: ["ศรีเทพ", "บ้านเชียง", "พิมาย", "ไชยา"], a: 1, e: "บ้านเชียงเป็นแหล่งโบราณคดีที่มีชื่อเสียงด้านเครื่องปั้นดินเผาลายเขียนสี" },
+        { q: "ธรรมจักรศิลาเป็นหลักฐานของยุคใด?", c: ["ทวารวดี", "สุโขทัย", "อยุธยา", "รัตนโกสินทร์"], a: 0, e: "ธรรมจักรศิลาเป็นศิลปกรรมสำคัญของวัฒนธรรมทวารวดี" },
+        { q: "ศรีวิชัยมีบทบาทสำคัญด้านใด?", c: ["การค้าทางทะเลระหว่างจีนกับอินเดีย", "การทำเหมืองทองคำในสุโขทัย", "การสร้างเมืองเชียงใหม่", "การปกครองแบบศักดินาในกรุงเทพฯ"], a: 0, e: "ศรีวิชัยเป็นศูนย์กลางการค้าทางทะเลในช่องแคบมะละกา" },
+        { q: "ปราสาทหินพิมาย ตั้งอยู่ในจังหวัดใด?", c: ["สุรินทร์", "บุรีรัมย์", "นครราชสีมา", "ขอนแก่น"], a: 2, e: "ปราสาทหินพิมายอยู่ที่จังหวัดนครราชสีมา" }
+      ]
+    },
+    {
+      title: "หน่วยที่ 3 สถาบันพระมหากษัตริย์กับความเป็นไทย",
+      short: "จารึกพ่อขุนรามคำแหง ตราสามดวง และรัชกาลที่ 4–5",
+      los: ["วิเคราะห์ความสำคัญของสถาบันพระมหากษัตริย์ไทยตลอดมา"],
+      figures: [{ src: "/images/inscription.png", cap: "ศิลาจารึกสมัยสุโขทัย — หลักฐานลายลักษณ์อักษรชิ้นสำคัญ" }],
+      body: `
+        <h3>1. ศิลาจารึกหลักที่ 1 (พ่อขุนรามคำแหง)</h3>
+        <p>ศิลาจารึกหลักที่ 1 สร้างขึ้นในสมัยสุโขทัย ระบุศักราชไว้ว่า มหาศักราช 1205 ตรงกับ พ.ศ. 1826 เป็นหลักฐานชั้นต้นที่สำคัญของประวัติศาสตร์ไทย ข้อความบางตอนสะท้อนภาพบ้านเมืองที่อุดมสมบูรณ์และความสัมพันธ์ระหว่างผู้ปกครองกับราษฎร เช่น</p>
+        <blockquote style="background:#f8fafc;border-left:4px solid #94a3b8;padding:8px 14px;margin:10px 0;border-radius:8px">
+          "ในน้ำมีปลา ในนามีข้าว" — สะท้อนความอุดมสมบูรณ์ของบ้านเมือง
+        </blockquote>
+        <p>นักวิชาการบางท่านตั้งข้อสังเกตเกี่ยวกับความเป็นมาของหลักฐานนี้ จึงควรใช้ร่วมกับหลักฐานอื่นอย่างรอบคอบ</p>
+        <h3>2. แนวคิดธรรมราชา</h3>
+        <p>ในสมัยสุโขทัยและอยุธยา พระมหากษัตริย์ทรงได้รับการยกย่องในฐานะ <b>ธรรมราชา</b> คือผู้ปกครองที่ทรงธรรม ทรงปกครองด้วยความเป็นธรรม และคุ้มครองประชาชน แนวคิดนี้ผสมผสานระหว่างพุทธศาสนาและการปกครองแบบบ้านเมือง</p>
+        <h3>3. กฎหมายตราสามดวงและพระราชพิธี</h3>
+        <p><b>กฎหมายตราสามดวง</b> รวบรวมขึ้นในสมัยรัตนโกสินทร์ตอนต้น (รัชกาลที่ 1) โดยใช้ตราประทับสามดวงเป็นสัญลักษณ์ของการตรวจสอบ เป็นหลักฐานสำคัญของระบบกฎหมายและสังคมไทยในอดีต</p>
+        <p><b>พระราชพิธีจรดพระนังคัลแรกนาขวัญ</b> เป็นพิธีสำคัญเพื่อเริ่มฤดูทำนา แสดงให้เห็นความสัมพันธ์ระหว่างพระมหากษัตริย์กับเกษตรกรรมและความเชื่อเรื่องความอุดมสมบูรณ์</p>
+        <h3>4. รัชกาลที่ 4–5: การปรับตัวต่อโลกตะวันตก</h3>
+        <table class="cmp">
+          <tr><th>เหตุการณ์</th><th>ปี พ.ศ.</th><th>ความสำคัญ</th></tr>
+          <tr><td>สนธิสัญญาเบาว์ริง (รัชกาลที่ 4)</td><td>2398</td><td>เปิดการค้ากับชาติตะวันตก ช่วยให้ไทยรักษาเอกราช แต่ทำให้เสียเปรียบด้านการค้าในระยะยาว</td></tr>
+          <tr><td>สุริยุปราคาที่หัวหิน (รัชกาลที่ 4)</td><td>2411</td><td>พระองค์ทรงพระปรีชาด้านดาราศาสตร์และทรงใช้ความรู้เพื่อสร้างความเข้าใจแก่ประชาชนและชาวต่างประเทศ</td></tr>
+          <tr><td>ยกเลิกทาสสมบูรณ์ (รัชกาลที่ 5)</td><td>2448</td><td>พระราชบัญญัติลักษณะทาส ร.ศ. 124 ยกเลิกระบบทาสทั้งหมด</td></tr>
+        </table>
+        <div class="think"><b>🤔 ลองคิด:</b> ถ้าไทยไม่ปรับตัวในสมัยรัชกาลที่ 4–5 เลย สังคมไทยจะแตกต่างจากปัจจุบันอย่างไร? ยกหลักฐานประกอบ</div>
+      `,
+      terms: [["ศิลาจารึกหลักที่ 1", "หลักฐานชั้นต้นของสุโขทัย ระบุ พ.ศ. 1826"], ["ธรรมราชา", "แนวคิดกษัตริย์ผู้ทรงธรรมและปกครองด้วยความเป็นธรรม"], ["ตราสามดวง", "กฎหมายที่รวบรวมขึ้นในสมัยรัตนโกสินทร์ตอนต้น"], ["สนธิสัญญาเบาว์ริง", "สนธิสัญญากับอังกฤษ พ.ศ. 2398 สมัยรัชกาลที่ 4"]],
+      quiz: [
+        { q: "ศิลาจารึกหลักที่ 1 (พ่อขุนรามคำแหง) สร้างขึ้นในสมัยใด?", c: ["สุโขทัย", "อยุธยา", "ธนบุรี", "รัตนโกสินทร์"], a: 0, e: "จารึกหลักนี้เป็นหลักฐานสมัยสุโขทัย" },
+        { q: "ข้อความ 'ในน้ำมีปลา ในนามีข้าว' สะท้อนแนวคิดใด?", c: ["ความอุดมสมบูรณ์ของบ้านเมือง", "การทำสงครามขยายดินแดน", "การรับศาสนาคริสต์", "การปกครองแบบศักดินาสุดโต่ง"], a: 0, e: "ข้อความนี้แสดงภาพบ้านเมืองที่อุดมสมบูรณ์" },
+        { q: "สนธิสัญญาเบาว์ริงทำขึ้นในรัชกาลใด?", c: ["รัชกาลที่ 1", "รัชกาลที่ 3", "รัชกาลที่ 4", "รัชกาลที่ 6"], a: 2, e: "สนธิสัญญาเบาว์ริงทำในรัชกาลที่ 4 พ.ศ. 2398" },
+        { q: "การยกเลิกระบบทาสอย่างสมบูรณ์ตามพระราชบัญญัติลักษณะทาส ร.ศ. 124 เกิดขึ้นในปี พ.ศ. ใด?", c: ["2448", "2411", "2475", "2504"], a: 0, e: "ร.ศ. 124 ตรงกับ พ.ศ. 2448" }
+      ]
+    },
+    {
+      title: "หน่วยที่ 4 บุคคลสำคัญและศิลปวัฒนธรรมไทย",
+      short: "พระนเรศวร พระนารายณ์ ชาวต่างชาติ และศิลปะ",
+      los: ["วิเคราะห์บทบาทของบุคคลสำคัญทั้งชาวไทยและชาวต่างประเทศที่มีส่วนสร้างสรรค์วัฒนธรรมไทย"],
+      figures: [{ src: "/images/ayutthaya.png", cap: "โบราณสถานสมัยอยุธยา — ศิลปกรรมที่สะท้อนความรุ่งเรืองของอาณาจักร" }],
+      body: `
+        <h3>1. บุคคลสำคัญของชาติ</h3>
+        <ul>
+          <li><b>พ่อขุนรามคำแหงมหาราช</b> — ปรากฏในศิลาจารึกหลักที่ 1 ว่าทรงมีส่วนสำคัญในการใช้อักษรไทย (ประเด็นนี้นักวิชาการยังถกเถียงรายละเอียด)</li>
+          <li><b>สมเด็จพระนเรศวรมหาราช</b> — ทรงกู้เอกราชและทรงชนะในยุทธหัตถี พ.ศ. 2135 เหนือพระมหาอุปราชาแห่งพม่า</li>
+          <li><b>สมเด็จพระนารายณ์มหาราช</b> — ทรงมีความสัมพันธ์กับชาติตะวันตกและทรงส่งเสริมการติดต่อกับต่างประเทศ</li>
+          <li><b>พระบาทสมเด็จพระจอมเกล้าเจ้าอยู่หัว</b> — ทรงปรับประเทศให้ทันโลกและทรงสนพระทัยด้านวิทยาการ</li>
+        </ul>
+        <h3>2. ชาวต่างชาติกับวัฒนธรรมไทย</h3>
+        <ul>
+          <li><b>คอนสแตนติน ฟอลคอน</b> (ชาวกรีก) — มีบทบาทในราชสำนักอยุธยาสมัยพระนารายณ์</li>
+          <li><b>ลาลูแบร์</b> (ชาวฝรั่งเศส) — ทูตที่บันทึกเรื่องราวของสยามไว้ในหนังสือที่เป็นหลักฐานสำคัญ</li>
+          <li><b>ขนมฝอยทอง</b> — ได้รับอิทธิพลจากโปรตุเกสและกลายเป็นขนมไทยที่รู้จักกันทั่วไป</li>
+        </ul>
+        <h3>3. ศิลปกรรมแต่ละยุค</h3>
+        <table class="cmp">
+          <tr><th>ยุค</th><th>ตัวอย่างสำคัญ</th><th>ลักษณะเด่น</th></tr>
+          <tr><td>สุโขทัย</td><td>พระพุทธชินราช (พิษณุโลก), วัดมหาธาตุสุโขทัย</td><td>พระพักตร์ยิ้มละไม เจดีย์ทรงพุ่มข้าวบิณฑ์</td></tr>
+          <tr><td>อยุธยา</td><td>วัดไชยวัฒนาราม, วัดมหาธาตุอยุธยา</td><td>เจดีย์ทรงปรางค์และทรงระฆัง สถาปัตยกรรมอลังการ</td></tr>
+          <tr><td>รัตนโกสินทร์</td><td>วัดพระศรีรัตนศาสดาราม (วัดพระแก้ว)</td><td>การผสมผสานศิลปะไทยกับอิทธิพลจีนและตะวันตก</td></tr>
+        </table>
+        <div class="think"><b>🤔 ลองคิด:</b> ชาวต่างชาติที่เข้ามาในสยามได้ส่งอิทธิพลต่อวัฒนธรรมไทยด้านใดบ้าง? จงยกตัวอย่างจากชีวิตประจำวันของคุณ</div>
+      `,
+      terms: [["ยุทธหัตถี", "การรบบนช้างทรงของสมเด็จพระนเรศวร พ.ศ. 2135"], ["จดหมายเหตุ", "บันทึกเหตุการณ์ตามลำดับเวลา เช่นของลาลูแบร์"], ["ศิลปะอยุธยา", "สถาปัตยกรรมวัดวาอารามที่รุ่งเรืองสมัยอยุธยา"]],
+      quiz: [
+        { q: "ยุทธหัตถีในสมัยสมเด็จพระนเรศวร ทรงชนะข้าศึกคือใคร?", c: ["เขมร", "พม่า (พระมหาอุปราชา)", "ญวน", "โปรตุเกส"], a: 1, e: "สมเด็จพระนเรศวรทรงชนะพระมหาอุปราชาในยุทธหัตถี พ.ศ. 2135" },
+        { q: "ลาลูแบร์เป็นชาวชาติใด?", c: ["ฝรั่งเศส", "อังกฤษ", "โปรตุเกส", "ดัตช์"], a: 0, e: "ลาลูแบร์เป็นทูตชาวฝรั่งเศสที่บันทึกเรื่องราวของสยาม" },
+        { q: "พระพุทธชินราชเป็นพระพุทธรูปสำคัญของศิลปะสมัยใด?", c: ["สุโขทัย", "ทวารวดี", "รัตนโกสินทร์", "ลพบุรี"], a: 0, e: "พระพุทธชินราชเป็นศิลปะสุโขทัยที่งดงามที่สุดองค์หนึ่ง" },
+        { q: "วัดพระศรีรัตนศาสดาราม สร้างขึ้นในรัชกาลใด?", c: ["รัชกาลที่ 1", "รัชกาลที่ 3", "รัชกาลที่ 4", "รัชกาลที่ 5"], a: 0, e: "วัดพระศรีรัตนศาสดารามสร้างขึ้นในรัชกาลที่ 1 แห่งราชวงศ์จักรี" }
+      ]
+    },
+    {
+      title: "หน่วยที่ 5 อิทธิพลของวัฒนธรรมและภูมิปัญญาไทยในปัจจุบัน",
+      short: "ภาษา อาหาร การแพทย์ มรดกโลกและมรดกภูมิปัญญา",
+      los: ["วิเคราะห์อิทธิพลของวัฒนธรรมและภูมิปัญญาไทยในปัจจุบัน"],
+      figures: [{ src: "/images/heritage.png", cap: "มรดกทางวัฒนธรรมไทย: นาฏศิลป์ โนรา ดนตรีไทย และผ้าไหม" }],
+      body: `
+        <h3>1. ภูมิปัญญาไทยในชีวิตประจำวัน</h3>
+        <ul>
+          <li><b>ภาษาไทย</b> — รับคำจากบาลี สันสกฤต เขมร จีน มลายู และอังกฤษ ปรับเป็นภาษาของตนเอง</li>
+          <li><b>อาหารไทย</b> — การใช้สมุนไพรและการถนอมอาหาร เช่น แกงส้ม ต้มยำ และการทำน้ำพริก</li>
+          <li><b>การแพทย์แผนไทย</b> — การนวดแผนไทย การใช้สมุนไพร และตำรับยาโบราณ ซึ่งยังมีการใช้อยู่จริง</li>
+        </ul>
+        <h3>2. มรดกโลกและมรดกภูมิปัญญาทางวัฒนธรรม</h3>
+        <table class="cmp">
+          <tr><th>รายการ</th><th>ประเภท</th><th>คุณค่า</th></tr>
+          <tr><td>อุทยานประวัติศาสตร์สุโขทัยและเมืองประวัติศาสตร์ที่เกี่ยวข้อง</td><td>มรดกโลกทางวัฒนธรรม</td><td>สะท้อนการวางผังเมืองและศิลปะสุโขทัย</td></tr>
+          <tr><td>พระนครศรีอยุธยาและเมืองประวัติศาสตร์ที่เกี่ยวข้อง</td><td>มรดกโลกทางวัฒนธรรม</td><td>ศิลปกรรมและโบราณสถานของราชธานีเก่า</td></tr>
+          <tr><td>แหล่งโบราณคดีบ้านเชียง</td><td>มรดกโลกทางวัฒนธรรม (พ.ศ. 2535)</td><td>หลักฐานยุคก่อนประวัติศาสตร์ของไทย</td></tr>
+          <tr><td>โนรา</td><td>มรดกภูมิปัญญาทางวัฒนธรรมที่ไม่มีรูปธรรม (UNESCO)</td><td>การแสดงพื้นบ้านภาคใต้ที่ผสมผสานการร่ายรำ ดนตรี และเรื่องเล่า</td></tr>
+        </table>
+        <h3>3. อิทธิพลในปัจจุบัน: ด้านบวกและด้านลบ</h3>
+        <table class="cmp">
+          <tr><th>ด้านบวก</th><th>ด้านลบ / ความท้าทาย</th></tr>
+          <tr><td>การท่องเที่ยวสร้างรายได้และสร้างความภาคภูมิใจในท้องถิ่น</td><td>การท่องเที่ยวมากเกินไปอาจทำลายโบราณสถานและวิถีชีวิตดั้งเดิม</td></tr>
+          <tr><td>สื่อออนไลน์ช่วยเผยแพร่ภูมิปัญญาไทยสู่คนทั่วโลก</td><td>วัฒนธรรมต่างชาติอาจกลืนกลายวัฒนธรรมท้องถิ่นหากขาดการอนุรักษ์</td></tr>
+        </table>
+        <div class="think"><b>🤔 ลองคิด:</b> ภูมิปัญญาไทยชิ้นใดในชุมชนของคุณที่ยังคงใช้อยู่และควรส่งต่อให้คนรุ่นหลัง เพราะเหตุใด?</div>
+      `,
+      terms: [["มรดกภูมิปัญญาทางวัฒนธรรมที่ไม่มีรูปธรรม", "มรดกที่อยู่ในรูปของความรู้ ทักษะ การแสดงและประเพณี"], ["การแพทย์แผนไทย", "องค์ความรู้ด้านการรักษาสุขภาพของคนไทยโดยใช้สมุนไพรและการนวด"], ["โลกาภิวัตน์", "การเชื่อมโยงของผู้คนและวัฒนธรรมทั่วโลก"]],
+      quiz: [
+        { q: "โนราได้รับการขึ้นทะเบียนเป็นมรดกภูมิปัญญาทางวัฒนธรรมที่ไม่มีรูปธรรมโดยองค์กรใด?", c: ["ASEAN", "UNESCO", "WHO", "FIFA"], a: 1, e: "UNESCO เป็นองค์การที่ขึ้นทะเบียนมรดกภูมิปัญญาทางวัฒนธรรมที่ไม่มีรูปธรรม" },
+        { q: "ฝอยทองเป็นตัวอย่างการรับวัฒนธรรมจากชาติใด?", c: ["โปรตุเกส", "จีน", "ญี่ปุ่น", "อินเดีย"], a: 0, e: "ฝอยทองได้รับอิทธิพลจากขนมของโปรตุเกส" },
+        { q: "แหล่งโบราณคดีบ้านเชียงได้รับขึ้นทะเบียนเป็นมรดกโลกในปี พ.ศ. ใด?", c: ["2535", "2504", "2550", "2411"], a: 0, e: "บ้านเชียงขึ้นทะเบียนมรดกโลกใน พ.ศ. 2535 (ค.ศ. 1992)" },
+        { q: "การนวดแผนไทยเป็นภูมิปัญญาในด้านใด?", c: ["การแพทย์และการดูแลสุขภาพ", "การทหาร", "การค้าระหว่างประเทศ", "การชลประทาน"], a: 0, e: "การนวดแผนไทยเป็นภูมิปัญญาการดูแลสุขภาพ" }
+      ]
+    },
+    {
+      title: "หน่วยที่ 6 การอนุรักษ์และการนำเสนอภูมิปัญญาไทย",
+      short: "กฎหมายอนุรักษ์ แนวทางปฏิบัติ และการนำเสนอ",
+      los: ["นำเสนอและมีส่วนร่วมในการอนุรักษ์ภูมิปัญญาไทยและวัฒนธรรมไทย"],
+      figures: [],
+      body: `
+        <h3>1. กฎหมายคุ้มครองมรดกทางวัฒนธรรม</h3>
+        <p><b>พระราชบัญญัติโบราณสถาน โบราณวัตถุ ศิลปวัตถุ และพิพิธภัณฑสถานแห่งชาติ พ.ศ. 2504</b> เป็นกฎหมายสำคัญที่คุ้มครองโบราณสถาน โบราณวัตถุ และศิลปวัตถุ โดยกำหนดให้ผู้พบโบราณวัตถุต้องแจ้งเจ้าหน้าที่ และห้ามทำลายหรือลักลอบซื้อขายโดยผิดกฎหมาย</p>
+        <h3>2. หลักการอนุรักษ์ 4 ขั้น</h3>
+        <ol>
+          <li><b>ศึกษา</b> — รวบรวมข้อมูลและหลักฐานของแหล่งนั้นก่อนดำเนินการใด ๆ</li>
+          <li><b>ป้องกัน</b> — ดูแลไม่ให้เสื่อมโทรม เช่น ควบคุมการเข้าชม</li>
+          <li><b>ฟื้นฟู</b> — ซ่อมแซมอย่างถูกหลักวิชาการ โดยไม่ลบร่องรอยประวัติศาสตร์</li>
+          <li><b>ส่งต่อ</b> — ให้ความรู้แก่คนรุ่นใหม่และชุมชนให้เห็นคุณค่า</li>
+        </ol>
+        <h3>3. จรรยาบรรณของนักประวัติศาสตร์และนักวิจัย</h3>
+        <ul>
+          <li>ซื่อสัตย์ต่อหลักฐาน ไม่บิดเบือนข้อมูลเพื่อให้เข้ากับความเชื่อของตน</li>
+          <li>อ้างอิงแหล่งที่มาทุกครั้ง</li>
+          <li>เคารพความคิดเห็นต่างและนำเสนอหลักฐานหลายด้านอย่างเป็นกลาง</li>
+          <li>เคารพความเป็นส่วนตัวและขออนุญาตเมื่อสัมภาษณ์ผู้รู้ในชุมชน</li>
+        </ul>
+        <h3>4. การนำเสนอโครงงานที่ดี</h3>
+        <p>ควรมีโครงสร้าง: <b>ที่มาและความสำคัญ → หลักฐานที่ค้นพบ → การวิเคราะห์ → ข้อเสนอแนะการอนุรักษ์ → บรรณานุกรม</b> พร้อมภาพประกอบที่ระบุแหล่งที่มา</p>
+        <div class="think"><b>🤔 ลองคิด:</b> ถ้าคุณเป็นผู้นำชุมชน คุณจะวางแผนอนุรักษ์ภูมิปัญญาในพื้นที่ของคุณอย่างไร ใน 3 ขั้นตอน?</div>
+      `,
+      terms: [["พ.ร.บ. โบราณสถาน 2504", "กฎหมายคุ้มครองโบราณสถานและโบราณวัตถุของไทย"], ["การอนุรักษ์", "การรักษาและส่งต่อมรดกให้คนรุ่นหลังอย่างยั่งยืน"]],
+      quiz: [
+        { q: "พ.ร.บ. ที่คุ้มครองโบราณสถานและโบราณวัตถุของไทยประกาศใช้ในปี พ.ศ. ใด?", c: ["2504", "2411", "2475", "2530"], a: 0, e: "พระราชบัญญัติโบราณสถาน โบราณวัตถุ ศิลปวัตถุ และพิพิธภัณฑสถานแห่งชาติ พ.ศ. 2504" },
+        { q: "การกระทำใดผิดแนวทางการอนุรักษ์?", c: ["ขูดลบจารึกเพื่อทำความสะอาด", "ศึกษาข้อมูลก่อนดำเนินการ", "แจ้งเจ้าหน้าที่เมื่อพบโบราณวัตถุ", "เผยแพร่ความรู้ให้คนเห็นคุณค่า"], a: 0, e: "การขูดลบจารึกทำให้หลักฐานเสียหายถาวร" },
+        { q: "ขั้นตอนแรกของการอนุรักษ์มรดกทางวัฒนธรรมคืออะไร?", c: ["ศึกษาข้อมูล", "ขายให้นักสะสม", "รื้อใหม่ทั้งหมด", "ย้ายไปไว้ที่อื่น"], a: 0, e: "การศึกษาข้อมูลเป็นพื้นฐานของการอนุรักษ์ที่ถูกต้อง" },
+        { q: "การนำเสนอโครงงานที่ดีควรทำอย่างไร?", c: ["อ้างอิงแหล่งที่มาและใช้หลักฐานประกอบ", "ใช้ภาพสวยอย่างเดียว", "คัดลอกจากอินเทอร์เน็ตทั้งหมด", "ไม่ต้องตรวจสอบความถูกต้อง"], a: 0, e: "การอ้างอิงและการใช้หลักฐานทำให้งานน่าเชื่อถือ" }
+      ]
+    }
+  ];
+
+  // ---------- progress ----------
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PROG_KEY)) || { read: {}, quiz: {} }; }
+    catch (e) { return { read: {}, quiz: {} }; }
+  }
+  let prog = loadProg();
+  const saveProg = () => localStorage.setItem(PROG_KEY, JSON.stringify(prog));
+
+  function unitDone(i) {
+    const q = prog.quiz[i];
+    return !!(q && q.total && q.score / q.total >= PASS);
+  }
+
+  function renderProgress() {
+    const done = UNITS.filter((_, i) => unitDone(i)).length;
+    document.getElementById("overallBar").style.width = Math.round((done / UNITS.length) * 100) + "%";
+  }
+
+  // ---------- navigation ----------
+  let current = 0;      // index of unit, or -1 for summary
+  function renderNav() {
+    const nav = document.getElementById("nav");
+    nav.innerHTML = UNITS.map((u, i) => `
+      <button class="nav-btn ${current === i ? "on" : ""} ${unitDone(i) ? "done" : ""}" data-i="${i}">
+        <span class="dot">${unitDone(i) ? "✓" : i + 1}</span>
+        <span>${u.title.split(" ").slice(0, 2).join(" ")}<small>${u.short}</small></span>
+      </button>`).join("");
+    nav.querySelectorAll("button").forEach(b => b.onclick = () => show(+b.dataset.i));
+    document.getElementById("navSummary").classList.toggle("on", current === -1);
+  }
+  document.getElementById("navSummary").onclick = () => show(-1);
+
+  function show(i) {
+    current = i;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (i === -1) renderSummary(); else renderUnit(i);
+    renderNav();
+  }
+
+  // ---------- unit page ----------
+  function renderUnit(i) {
+    const u = UNITS[i];
+    const figs = u.figures.map(f => `
+      <figure class="figure"><img src="${f.src}" alt="${f.cap}" loading="lazy" /><figcaption>${f.cap}</figcaption></figure>`).join("");
+    const los = u.los.map(l => `<li>${l}</li>`).join("");
+    const terms = u.terms.map(([t, d]) => `<div class="term"><b>${t}</b><br/>${d}</div>`).join("");
+    const isRead = !!prog.read[i];
+
+    document.getElementById("content").innerHTML = `
+      <h2>${u.title}</h2>
+      <div class="los"><b>ผลการเรียนรู้:</b><ul>${los}</ul></div>
+      ${figs}
+      ${u.body}
+      <h3>📌 คำศัพท์สำคัญ</h3>
+      <div class="terms">${terms}</div>
+
+      <div class="box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <span>${isRead ? "✅ อ่านเนื้อหาหน่วยนี้จบแล้ว" : "เมื่ออ่านจบแล้ว กดปุ่มด้านขวา"}</span>
+        <button class="btn ghost" id="markRead">${isRead ? "ยกเลิกเครื่องหมายอ่านจบ" : "📖 ทำเครื่องหมายว่าอ่านจบแล้ว"}</button>
+      </div>
+
+      <div class="quiz" id="quizBox"></div>
+
+      <div class="pager">
+        ${i > 0 ? `<button class="btn ghost" id="prevU">← หน่วยก่อนหน้า</button>` : "<span></span>"}
+        ${i < UNITS.length - 1 ? `<button class="btn" id="nextU">หน่วยถัดไป →</button>` : `<button class="btn" id="toSum">ดูสรุปผล →</button>`}
+      </div>`;
+
+    document.getElementById("markRead").onclick = () => {
+      prog.read[i] = !prog.read[i]; saveProg(); renderProgress(); renderUnit(i); renderNav();
+    };
+    if (i > 0) document.getElementById("prevU").onclick = () => show(i - 1);
+    if (i < UNITS.length - 1) document.getElementById("nextU").onclick = () => show(i + 1);
+    else document.getElementById("toSum").onclick = () => show(-1);
+
+    renderQuiz(i);
+  }
+
+  function renderQuiz(i) {
+    const u = UNITS[i];
+    const box = document.getElementById("quizBox");
+    const saved = prog.quiz[i];
+    box.innerHTML = `
+      <h3>📝 แบบทดสอบท้ายหน่วยที่ ${i + 1} (${u.quiz.length} ข้อ · เกณฑ์ผ่าน ${PASS * 100}%)</h3>
+      ${saved ? `<p class="result">คะแนนล่าสุด: ${saved.score}/${saved.total} (${Math.round(saved.score / saved.total * 100)}%) ${saved.score / saved.total >= PASS ? "✅ ผ่าน" : "❌ ยังไม่ผ่าน ลองอ่านทบทวนแล้วทำใหม่ได้"}</p>` : ""}
+      <form id="quizForm">
+        ${u.quiz.map((qq, qi) => `
+          <div class="qitem" data-qi="${qi}">
+            <p class="q">${qi + 1}. ${qq.q}</p>
+            ${qq.c.map((c, ci) => `<button type="button" class="opt" data-ci="${ci}">${"กขคง"[ci]}. ${c}</button>`).join("")}
+            <div class="exp">💡 ${qq.e}</div>
+          </div>`).join("")}
+        <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button type="submit" class="btn" id="submitQ">ตรวจคำตอบ</button>
+          <button type="button" class="btn ghost" id="resetQ">ทำใหม่</button>
+        </div>
+        <p class="result" id="qResult"></p>
+      </form>`;
+
+    const answers = {};
+    box.querySelectorAll(".qitem").forEach(item => {
+      const qi = +item.dataset.qi;
+      item.querySelectorAll(".opt").forEach(btn => btn.onclick = () => {
+        if (item.dataset.locked) return;
+        answers[qi] = +btn.dataset.ci;
+        item.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+      });
+    });
+
+    document.getElementById("quizForm").onsubmit = e => {
+      e.preventDefault();
+      if (Object.keys(answers).length < u.quiz.length) {
+        document.getElementById("qResult").textContent = "กรุณาตอบให้ครบทุกข้อก่อนตรวจคำตอบ";
+        return;
+      }
+      let score = 0;
+      box.querySelectorAll(".qitem").forEach(item => {
+        const qi = +item.dataset.qi, correct = u.quiz[qi].a;
+        const opts = item.querySelectorAll(".opt");
+        opts.forEach((b, ci) => {
+          b.disabled = true;
+          if (ci === correct) b.classList.add("right");
+          else if (ci === answers[qi]) b.classList.add("wrong");
+        });
+        item.querySelector(".exp").classList.add("show");
+        item.dataset.locked = "1";
+        if (answers[qi] === correct) score++;
+      });
+      const total = u.quiz.length;
+      prog.quiz[i] = { score, total, date: new Date().toISOString() };
+      saveProg(); renderProgress(); renderNav();
+      const pct = Math.round(score / total * 100);
+      document.getElementById("qResult").textContent =
+        `ได้ ${score}/${total} คะแนน (${pct}%) — ${score / total >= PASS ? "🎉 ผ่านเกณฑ์! ไปหน่วยถัดไปได้เลย" : "ยังไม่ผ่านเกณฑ์ ลองอ่านทบทวนแล้วทำใหม่"}`;
+      document.getElementById("submitQ").disabled = true;
+    };
+
+    document.getElementById("resetQ").onclick = () => renderUnit(i);
+  }
+
+  // ---------- summary ----------
+  function renderSummary() {
+    const cards = UNITS.map((u, i) => {
+      const q = prog.quiz[i];
+      const passed = unitDone(i);
+      const status = q ? (passed ? "pass" : "fail") : "";
+      return `<div class="sum-card ${status}">
+        <b>${u.title}</b>
+        <div>อ่านจบแล้ว: ${prog.read[i] ? "✅" : "⬜"}</div>
+        <div>แบบทดสอบ: ${q ? `${q.score}/${q.total} (${Math.round(q.score / q.total * 100)}%)` : "ยังไม่ทำ"} ${q ? (passed ? "✅ ผ่าน" : "❌ ยังไม่ผ่าน") : ""}</div>
+        <button class="btn" style="margin-top:8px" data-go="${i}">ไปหน่วยนี้</button>
+      </div>`;
+    }).join("");
+
+    const totalScore = UNITS.reduce((s, _, i) => s + (prog.quiz[i] ? prog.quiz[i].score : 0), 0);
+    const totalMax = UNITS.reduce((s, u) => s + u.quiz.length, 0);
+    const done = UNITS.filter((_, i) => unitDone(i)).length;
+
+    document.getElementById("content").innerHTML = `
+      <h2>📊 สรุปผลการเรียนด้วยตนเอง</h2>
+      <p>ผ่านแล้ว <b>${done}/${UNITS.length}</b> หน่วย · คะแนนรวมแบบทดสอบ <b>${totalScore}/${totalMax}</b> (${Math.round(totalScore / totalMax * 100)}%)</p>
+      <div class="summary-grid">${cards}</div>
+      <div class="think" style="margin-top:20px"><b>📝 ขั้นตอนต่อไป:</b> เมื่อผ่านทุกหน่วยแล้ว ให้ทำ <b>แบบทดสอบปลายภาค</b> และ <b>ใบงานโครงงานอนุรักษ์ภูมิปัญญาไทย</b> ที่ครูมอบหมายใน Google Classroom (ไฟล์ classroom-test.html)</div>
+      <div class="box" style="margin-top:16px"><b>ปุ่มรีเซ็ต:</b> <button class="btn ghost" id="resetAll">ล้างความก้าวหน้าทั้งหมด</button></div>`;
+
+    document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(+b.dataset.go));
+    document.getElementById("resetAll").onclick = () => {
+      if (!confirm("ล้างความก้าวหน้าและคะแนนทั้งหมด?")) return;
+      prog = { read: {}, quiz: {} }; saveProg(); renderProgress(); show(-1);
+    };
+  }
+
+  renderProgress();
+  show(0);
+})();
+</script>
+</body>
+</html>

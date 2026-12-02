@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ข้อสอบปลายภาค / ใบงานรายงาน — หลักฐานทางประวัติศาสตร์ในประเทศไทย (ส31261)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Sarabun", Tahoma, sans-serif; background: #e2e8f0; color: #0f172a; font-size: 16px; line-height: 1.7; }
+  .toolbar { position: sticky; top: 0; z-index: 10; background: #1e3a8a; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .toolbar a { color: #fde68a; font-weight: 700; text-decoration: none; margin-right: 12px; }
+  .toolbar button { background: #f59e0b; border: 0; color: #1e293b; padding: 8px 14px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  .toolbar button.alt { background: #e2e8f0; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 20px 0; max-width: 960px; margin: 0 auto; }
+  .tabs button { border: 0; background: #cbd5e1; padding: 9px 16px; border-radius: 12px 12px 0 0; font: inherit; font-weight: 700; cursor: pointer; color: #334155; }
+  .tabs button.on { background: #fff; color: #1e3a8a; }
+  .sheet { max-width: 880px; margin: 0 auto 40px; background: #fff; padding: 36px 44px; border-radius: 0 16px 16px 16px; box-shadow: 0 8px 26px rgba(15,23,42,.10); }
+  .panel { display: none; }
+  .panel.on { display: block; }
+  .center { text-align: center; }
+  h1 { font-size: 22px; margin: 2px 0; }
+  h2 { font-size: 19px; color: #1e3a8a; border-bottom: 2px solid #f59e0b; padding-bottom: 4px; margin: 26px 0 10px; }
+  h3 { font-size: 17px; margin: 16px 0 6px; color: #0f766e; }
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px 18px; background: #f8fafc; margin-top: 14px; }
+  .info .full { grid-column: 1 / -1; }
+  .q { margin: 12px 0 4px; }
+  .q p { margin: 0 0 4px; font-weight: 600; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; padding-left: 18px; }
+  .choices span { display: block; }
+  .answer-line { border-bottom: 1px dotted #334155; height: 26px; margin: 4px 0; }
+  .note { background: #fff7ed; border: 1px dashed #fb923c; padding: 10px 14px; border-radius: 12px; margin: 10px 0; font-size: 15px; }
+  .key { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px 16px; margin-top: 12px; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+  th, td { border: 1px solid #94a3b8; padding: 6px 8px; vertical-align: top; text-align: left; }
+  th { background: #1e3a8a; color: #fff; }
+  .answers-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; font-size: 15px; }
+  .answers-grid div { background: #f1f5f9; border-radius: 8px; padding: 4px 8px; }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body { background: #fff; font-size: 14.5px; }
+    .toolbar, .tabs { display: none !important; }
+    .sheet { box-shadow: none; border-radius: 0; margin: 0; padding: 0; max-width: none; }
+    .panel { display: none; }
+    .panel.on { display: block; }
+    .q, tr, .key, .note { break-inside: avoid; }
+  }
+  @media (max-width: 700px) { .info, .choices { grid-template-columns: 1fr; } .answers-grid { grid-template-columns: repeat(3, 1fr); } .sheet { padding: 20px; } }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <a href="/">หน้าแรก</a>
+    <a href="/syllabus.html">ประมวลรายวิชา</a>
+    <a href="/teacher-gameshow.html">เว็บการสอนครู</a>
+    <a href="/self-study.html">เว็บเรียนด้วยตนเอง</a>
+  </div>
+  <div>
+    <button class="alt" onclick="toggleAnswers()">แสดง/ซ่อนเฉลย (ครู)</button>
+    <button onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="on" data-p="exam">ข้อสอบปลายภาค (30 คะแนน)</button>
+  <button data-p="report">ใบงาน/รายงานโครงงาน</button>
+  <button data-p="rubric">เกณฑ์การให้คะแนน</button>
+  <button data-p="key">เฉลย (ครู)</button>
+</div>
+
+<!-- ==================== EXAM ==================== -->
+<div class="sheet panel on" id="p-exam">
+  <div class="center">
+    <h1>โรงเรียนองครักษ์</h1>
+    <h1>ข้อสอบปลายภาค ภาคเรียนที่ 1 ปีการศึกษา 2569</h1>
+    <p><b>รายวิชาหลักฐานทางประวัติศาสตร์ในประเทศไทย รหัสวิชา ส31261 · ชั้นมัธยมศึกษาปีที่ 4</b></p>
+  </div>
+  <div class="info">
+    <div>ชื่อ-สกุล ............................................................</div>
+    <div>ชั้น ม.4/.... เลขที่ ........</div>
+    <div class="full">เวลา 60 นาที &nbsp;&nbsp; คะแนนเต็ม 30 คะแนน (ปรนัย 20 ข้อ ข้อละ 1 คะแนน + อัตนัย 2 ข้อ ข้อละ 5 คะแนน)</div>
+  </div>
+  <div class="note"><b>คำชี้แจง:</b> ข้อ 1–20 ให้เลือกคำตอบที่ถูกที่สุดเพียงข้อเดียว แล้วทำเครื่องหมาย ✕ ในกระดาษคำตอบ ส่วนข้อ 21–22 ให้เขียนตอบโดยใช้เหตุผลและหลักฐานประกอบ</div>
+
+  <h2>ตอนที่ 1 ปรนัย (20 คะแนน)</h2>
+
+  <div class="q"><p>1. ข้อใดเป็นหลักฐานที่เกิดขึ้นในยุคเดียวกับเหตุการณ์ หรือจากผู้เห็นเหตุการณ์โดยตรง?</p>
+    <div class="choices"><span>ก. หลักฐานชั้นรอง</span><span>ข. หลักฐานมุขปาฐะ</span><span>ค. หลักฐานชั้นต้น</span><span>ง. หลักฐานศิลปกรรม</span></div></div>
+
+  <div class="q"><p>2. ข้อใดเป็นหลักฐานประเภทที่ไม่เป็นลายลักษณ์อักษร?</p>
+    <div class="choices"><span>ก. พงศาวดารอยุธยา</span><span>ข. จดหมายเหตุของลาลูแบร์</span><span>ค. เครื่องปั้นดินเผาบ้านเชียง</span><span>ง. จารึกวัดโพธิ์</span></div></div>
+
+  <div class="q"><p>3. การตรวจสอบว่าหลักฐานเป็นของแท้หรือไม่ ตรงกับขั้นตอนใดของวิธีการทางประวัติศาสตร์?</p>
+    <div class="choices"><span>ก. การตีความ</span><span>ข. การเรียบเรียง</span><span>ค. การกำหนดหัวข้อ</span><span>ง. การวิพากษ์ภายนอก</span></div></div>
+
+  <div class="q"><p>4. ข้อใดเป็นขั้นตอนแรกของวิธีการทางประวัติศาสตร์?</p>
+    <div class="choices"><span>ก. เรียบเรียงและนำเสนอ</span><span>ข. ตีความ</span><span>ค. กำหนดหัวข้อและตั้งคำถาม</span><span>ง. รวบรวมหลักฐาน</span></div></div>
+
+  <div class="q"><p>5. ปราสาทหินพิมาย ตั้งอยู่ในจังหวัดใด?</p>
+    <div class="choices"><span>ก. สุรินทร์</span><span>ข. นครราชสีมา</span><span>ค. บุรีรัมย์</span><span>ง. ขอนแก่น</span></div></div>
+
+  <div class="q"><p>6. ธรรมจักรศิลาและเสมาหิน เป็นหลักฐานสำคัญของยุคใด?</p>
+    <div class="choices"><span>ก. สุโขทัย</span><span>ข. ทวารวดี</span><span>ค. อยุธยา</span><span>ง. รัตนโกสินทร์</span></div></div>
+
+  <div class="q"><p>7. ศรีวิชัยมีบทบาทสำคัญด้านใด?</p>
+    <div class="choices"><span>ก. การทำเหมืองทองคำในสุโขทัย</span><span>ข. การสร้างเมืองเชียงใหม่</span><span>ค. การปกครองแบบศักดินาในกรุงเทพฯ</span><span>ง. การค้าทางทะเลระหว่างจีนกับอินเดีย</span></div></div>
+
+  <div class="q"><p>8. ศิลาจารึกหลักที่ 1 (พ่อขุนรามคำแหง) สร้างขึ้นในสมัยใด?</p>
+    <div class="choices"><span>ก. สุโขทัย</span><span>ข. อยุธยา</span><span>ค. ธนบุรี</span><span>ง. รัตนโกสินทร์</span></div></div>
+
+  <div class="q"><p>9. ข้อความ "ในน้ำมีปลา ในนามีข้าว" ในจารึกสะท้อนแนวคิดใด?</p>
+    <div class="choices"><span>ก. การทำสงครามขยายดินแดน</span><span>ข. การค้าทาสกับต่างชาติ</span><span>ค. ความอุดมสมบูรณ์ของบ้านเมือง</span><span>ง. การรับศาสนาคริสต์</span></div></div>
+
+  <div class="q"><p>10. สนธิสัญญาเบาว์ริง (Bowring Treaty) ทำขึ้นในรัชกาลใด?</p>
+    <div class="choices"><span>ก. รัชกาลที่ 1</span><span>ข. รัชกาลที่ 3</span><span>ค. รัชกาลที่ 4</span><span>ง. รัชกาลที่ 5</span></div></div>
+
+  <div class="q"><p>11. กฎหมายตราสามดวงรวบรวมขึ้นในสมัยใด?</p>
+    <div class="choices"><span>ก. สุโขทัย</span><span>ข. ธนบุรี</span><span>ค. ทวารวดี</span><span>ง. รัตนโกสินทร์ตอนต้น</span></div></div>
+
+  <div class="q"><p>12. พระมหากษัตริย์พระองค์ใดทรงสังเกตการณ์สุริยุปราคาที่หัวหิน เมื่อ พ.ศ. 2411?</p>
+    <div class="choices"><span>ก. รัชกาลที่ 4</span><span>ข. รัชกาลที่ 2</span><span>ค. รัชกาลที่ 3</span><span>ง. รัชกาลที่ 6</span></div></div>
+
+  <div class="q"><p>13. ยุทธหัตถีในสมัยสมเด็จพระนเรศวร ทรงชนะข้าศึกคือใคร?</p>
+    <div class="choices"><span>ก. เขมร</span><span>ข. พม่า (พระมหาอุปราชา)</span><span>ค. ญวน</span><span>ง. โปรตุเกส</span></div></div>
+
+  <div class="q"><p>14. ชาวกรีกที่มีบทบาทสำคัญในราชสำนักอยุธยาสมัยสมเด็จพระนารายณ์ คือใคร?</p>
+    <div class="choices"><span>ก. ฟรานซิส เดรก</span><span>ข. คอนสแตนติน ฟอลคอน</span><span>ค. วาสโก ดา กามา</span><span>ง. เฟอร์ดินานด์ แมกเจลแลน</span></div></div>
+
+  <div class="q"><p>15. พระพุทธชินราช เป็นพระพุทธรูปสำคัญของศิลปะสมัยใด?</p>
+    <div class="choices"><span>ก. ทวารวดี</span><span>ข. ลพบุรี</span><span>ค. รัตนโกสินทร์</span><span>ง. สุโขทัย</span></div></div>
+
+  <div class="q"><p>16. วัดพระศรีรัตนศาสดาราม (วัดพระแก้ว) สร้างขึ้นในรัชกาลใด?</p>
+    <div class="choices"><span>ก. รัชกาลที่ 3</span><span>ข. รัชกาลที่ 4</span><span>ค. รัชกาลที่ 1</span><span>ง. รัชกาลที่ 5</span></div></div>
+
+  <div class="q"><p>17. โนราได้รับการขึ้นทะเบียนเป็นมรดกภูมิปัญญาทางวัฒนธรรมที่ไม่มีรูปธรรมโดยองค์กรใด?</p>
+    <div class="choices"><span>ก. ASEAN</span><span>ข. UNESCO</span><span>ค. WHO</span><span>ง. FIFA</span></div></div>
+
+  <div class="q"><p>18. ข้อใดเป็นตัวอย่างภูมิปัญญาไทยด้านการแพทย์?</p>
+    <div class="choices"><span>ก. การทำขนมปังกรอบ</span><span>ข. การนวดแผนไทย</span><span>ค. การปลูกข้าวโพดหวาน</span><span>ง. การเล่นฟุตบอล</span></div></div>
+
+  <div class="q"><p>19. แหล่งโบราณคดีบ้านเชียงได้รับการขึ้นทะเบียนเป็นมรดกโลกในปี พ.ศ. ใด?</p>
+    <div class="choices"><span>ก. 2535</span><span>ข. 2504</span><span>ค. 2550</span><span>ง. 2411</span></div></div>
+
+  <div class="q"><p>20. พ.ร.บ. ที่คุ้มครองโบราณสถาน โบราณวัตถุ และศิลปวัตถุของไทย ประกาศใช้ในปี พ.ศ. ใด?</p>
+    <div class="choices"><span>ก. 2411</span><span>ข. 2530</span><span>ค. 2504</span><span>ง. 2475</span></div></div>
+
+  <h2>ตอนที่ 2 อัตนัย (10 คะแนน)</h2>
+  <div class="q"><p>21. (5 คะแนน) จงอธิบายความแตกต่างระหว่างหลักฐานชั้นต้นและหลักฐานชั้นรอง พร้อมยกตัวอย่างหลักฐานในประเทศไทยอย่างละ 1 ตัวอย่าง และบอกว่าเหตุใดนักประวัติศาสตร์จึงต้องใช้หลักฐานทั้งสองประเภทร่วมกัน</p>
+    <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+  <div class="q"><p>22. (5 คะแนน) นักเรียนคิดว่า "การนำภูมิปัญญาไทย เช่น การนวดแผนไทย ไปเผยแพร่ในต่างประเทศ" มีอิทธิพลต่อสังคมไทยอย่างไรทั้งด้านบวกและด้านลบ พร้อมเสนอแนวทางอนุรักษ์ที่เหมาะสม 1 แนวทาง</p>
+    <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+</div>
+
+<!-- ==================== REPORT ==================== -->
+<div class="sheet panel" id="p-report">
+  <div class="center">
+    <h1>ใบงาน / แบบรายงานโครงงาน</h1>
+    <h1>โครงงานอนุรักษ์ภูมิปัญญาไทยและวัฒนธรรมไทย</h1>
+    <p><b>รายวิชาหลักฐานทางประวัติศาสตร์ในประเทศไทย (ส31261) · ม.4 · ภาคเรียนที่ 1/2569</b></p>
+  </div>
+
+  <div class="info">
+    <div class="full">ชื่อกลุ่ม ........................................ สมาชิก: 1) ............................ 2) ............................</div>
+    <div class="full">3) ............................ 4) ............................ 5) ............................ 6) ............................</div>
+    <div class="full">ชื่อโครงงาน ..........................................................................................................</div>
+    <div>กำหนดส่งรายงาน ............................</div>
+    <div>วันนำเสนอ ............................</div>
+  </div>
+
+  <h2>1. ความเป็นมาและความสำคัญ (ไม่เกิน 1 หน้า)</h2>
+  <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+
+  <h2>2. วัตถุประสงค์ของโครงงาน</h2>
+  <div class="answer-line"></div><div class="answer-line"></div>
+
+  <h2>3. วิธีดำเนินงาน (ตามวิธีการทางประวัติศาสตร์ 5 ขั้นตอน)</h2>
+  <table>
+    <tr><th style="width:30%">ขั้นตอน</th><th>รายละเอียดที่ทำจริง / หลักฐานที่ใช้</th></tr>
+    <tr><td>1) กำหนดหัวข้อและตั้งคำถาม</td><td><br/><br/></td></tr>
+    <tr><td>2) รวบรวมหลักฐาน (ชั้นต้น/ชั้นรอง, ลายลักษณ์/ไม่เป็นลายลักษณ์)</td><td><br/><br/></td></tr>
+    <tr><td>3) วิพากษ์หลักฐาน (ภายนอก / ภายใน)</td><td><br/><br/></td></tr>
+    <tr><td>4) ตีความและวิเคราะห์</td><td><br/><br/></td></tr>
+    <tr><td>5) เรียบเรียงและนำเสนอ</td><td><br/><br/></td></tr>
+  </table>
+
+  <h2>4. ผลการดำเนินงานและการวิเคราะห์</h2>
+  <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+
+  <h2>5. ข้อเสนอแนะแนวทางการอนุรักษ์</h2>
+  <p>ให้เสนอแนวทางอย่างน้อย 3 ข้อ ที่ทำได้จริงในระดับ นักเรียน / โรงเรียน / ชุมชน</p>
+  <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+
+  <h2>6. บทสรุปและสะท้อนคิดของสมาชิกแต่ละคน</h2>
+  <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+
+  <h2>7. บรรณานุกรม / แหล่งอ้างอิง (APA หรือรูปแบบที่ครูกำหนด)</h2>
+  <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+
+  <div class="note"><b>ข้อกำหนดการส่ง:</b> รายงานต้องมีหลักฐานอย่างน้อย 3 ชิ้น (ระบุแหล่งที่มาชัดเจน) ภาพถ่ายหรือภาพประกอบที่ระบุที่มา และการจัดทำต้องมีจริยธรรม (ขออนุญาตผู้ให้ข้อมูล) — ส่งเป็นไฟล์ PDF หรือ Google Docs ใน Google Classroom</div>
+</div>
+
+<!-- ==================== RUBRIC ==================== -->
+<div class="sheet panel" id="p-rubric">
+  <div class="center">
+    <h1>เกณฑ์การให้คะแนนรายงาน / การนำเสนอโครงงาน</h1>
+    <p>คะแนนเต็ม 20 คะแนน (รายงาน 10 คะแนน + การนำเสนอ 10 คะแนน)</p>
+  </div>
+  <h2>ก. รายงานฉบับสมบูรณ์ (ตารางคะแนนเต็ม 16 คะแนน → แปลงเป็น 10 คะแนน)</h2>
+  <table>
+    <tr><th>ด้านที่ประเมิน</th><th>ดีมาก (4)</th><th>ดี (3)</th><th>พอใช้ (2)</th><th>ปรับปรุง (1)</th></tr>
+    <tr><td>การใช้หลักฐาน (ชั้นต้น/รอง, ลายลักษณ์/ไม่เป็นลายลักษณ์)</td><td>ใช้หลักฐาน ≥ 3 ประเภท ตรวจสอบที่มาครบถ้วน</td><td>ใช้หลักฐาน 2–3 ประเภท อ้างอิงชัด</td><td>ใช้หลักฐาน 1–2 ประเภท อ้างอิงไม่ครบ</td><td>ไม่มีหลักฐานหรือไม่อ้างอิง</td></tr>
+    <tr><td>วิธีการทางประวัติศาสตร์</td><td>ครบ 5 ขั้นตอน มีการวิพากษ์ภายนอกและภายใน</td><td>ครบ 5 ขั้นตอน วิพากษ์บางส่วน</td><td>ขาด 1–2 ขั้นตอน</td><td>ขาดหลายขั้นตอน</td></tr>
+    <tr><td>การวิเคราะห์และข้อเสนอแนะ</td><td>วิเคราะห์เชื่อมโยงและเสนอแนวทางที่ทำได้จริง</td><td>วิเคราะห์ชัดเจน มีข้อเสนอแนะ</td><td>วิเคราะห์เป็นบางส่วน</td><td>บรรยายอย่างเดียว ไม่วิเคราะห์</td></tr>
+    <tr><td>ความถูกต้อง ความเป็นระเบียบ และการอ้างอิง</td><td>ถูกต้อง เรียบร้อย อ้างอิงตามรูปแบบที่กำหนด</td><td>ถูกต้องเป็นส่วนใหญ่</td><td>มีข้อผิดพลาดบ่อย</td><td>ขาดความถูกต้องมาก</td></tr>
+  </table>
+  <h2>ข. การนำเสนอ (ตารางคะแนนเต็ม 16 คะแนน → แปลงเป็น 10 คะแนน)</h2>
+  <table>
+    <tr><th>ด้านที่ประเมิน</th><th>ดีมาก (4)</th><th>ดี (3)</th><th>พอใช้ (2)</th><th>ปรับปรุง (1)</th></tr>
+    <tr><td>เนื้อหาและการใช้หลักฐานประกอบ</td><td>กระชับ ชัดเจน ใช้หลักฐานน่าเชื่อถือ</td><td>เนื้อหาถูกต้อง มีหลักฐาน</td><td>เนื้อหาบางส่วนคลาดเคลื่อน</td><td>ไม่ตรงประเด็น</td></tr>
+    <tr><td>การสื่อสารและการใช้สื่อ</td><td>สื่อสวยงาม น่าสนใจ เสียงชัดเจน</td><td>สื่อเหมาะสม นำเสนอชัด</td><td>สื่อพอใช้ ผู้ฟังติดตามยาก</td><td>ไม่มีสื่อหรืออ่านตามกระดาษ</td></tr>
+    <tr><td>การตอบคำถามและการทำงานร่วมกัน</td><td>ตอบได้ทุกประเด็น แบ่งงานชัดเจน</td><td>ตอบได้ส่วนใหญ่</td><td>ตอบได้บางข้อ</td><td>ตอบไม่ได้/ไม่มีการแบ่งงาน</td></tr>
+    <tr><td>เวลาและมารยาท</td><td>ตรงเวลา 8–10 นาที มารยาทดี</td><td>ตรงเวลา ±1 นาที</td><td>เกิน/ขาดเวลาเล็กน้อย</td><td>เกิน/ขาดเวลามาก</td></tr>
+  </table>
+  <h2>ค. วิธีคำนวณคะแนน</h2>
+  <p>แต่ละตาราง ก และ ข มีคะแนนเต็ม 16 คะแนน (4 ด้าน × ระดับสูงสุด 4) นำคะแนนที่ได้มาแปลงเป็นคะแนนเต็ม 10 คะแนนด้วยสูตร <b>(คะแนนที่ได้ ÷ 16) × 10</b> แล้วปัดเศษทศนิยม 1 ตำแหน่ง</p>
+  <p>รวมคะแนนโครงงานกลุ่ม = คะแนนตาราง ก (10) + คะแนนตาราง ข (10) = 20 คะแนน</p>
+  <p>ระดับผลงาน (จากคะแนนเต็ม 20): 18–20 = ดีเยี่ยม · 14–17 = ดี · 10–13 = พอใช้ · ต่ำกว่า 10 = ควรปรับปรุง</p>
+
+  <h2>ง. แบบประเมินเพื่อนในกลุ่ม (ประกอบการให้คะแนนรายบุคคล)</h2>
+  <table>
+    <tr><th>ชื่อสมาชิก</th><th>มีส่วนร่วม (1–5)</th><th>รับผิดชอบงาน (1–5)</th><th>ความร่วมมือ (1–5)</th><th>หมายเหตุ</th></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<!-- ==================== ANSWER KEY ==================== -->
+<div class="sheet panel" id="p-key">
+  <div class="center">
+    <h1>เฉลยและแนวคำตอบ (สำหรับครูเท่านั้น)</h1>
+    <p>ห้ามเผยแพร่ให้นักเรียนก่อนสอบเสร็จ</p>
+  </div>
+
+  <h2>ตอนที่ 1 ปรนัย (ข้อละ 1 คะแนน)</h2>
+  <div class="answers-grid">
+    <div>1. ค (ชั้นต้น)</div><div>2. ค (เครื่องปั้นดินเผา)</div><div>3. ง (วิพากษ์ภายนอก)</div><div>4. ค (กำหนดหัวข้อ)</div><div>5. ข (นครราชสีมา)</div>
+    <div>6. ข (ทวารวดี)</div><div>7. ง (การค้าทางทะเล)</div><div>8. ก (สุโขทัย)</div><div>9. ค (อุดมสมบูรณ์)</div><div>10. ค (รัชกาลที่ 4)</div>
+    <div>11. ง (รัตนโกสินทร์ตอนต้น)</div><div>12. ก (รัชกาลที่ 4)</div><div>13. ข (พม่า)</div><div>14. ข (ฟอลคอน)</div><div>15. ง (สุโขทัย)</div>
+    <div>16. ค (รัชกาลที่ 1)</div><div>17. ข (UNESCO)</div><div>18. ข (การนวดแผนไทย)</div><div>19. ก (2535)</div><div>20. ค (2504)</div>
+  </div>
+
+  <h2>ตอนที่ 2 อัตนัย: แนวคำตอบ</h2>
+  <div class="key">
+    <p><b>ข้อ 21 (5 คะแนน)</b></p>
+    <ul>
+      <li>หลักฐานชั้นต้น คือหลักฐานที่เกิดร่วมสมัยหรือผู้เห็นเหตุการณ์โดยตรง เช่น ศิลาจารึกหลักที่ 1, จดหมายเหตุของลาลูแบร์ (2 คะแนน)</li>
+      <li>หลักฐานชั้นรอง คือหลักฐานที่เขียนภายหลังโดยอ้างอิงจากหลักฐานชั้นต้น เช่น หนังสือประวัติศาสตร์ไทยทั่วไป (2 คะแนน)</li>
+      <li>นักประวัติศาสตร์ต้องใช้ทั้งสองประเภทร่วมกันเพื่อตรวจสอบความถูกต้อง เติมเต็มช่องว่างข้อมูล และลดอคติของหลักฐานแต่ละชิ้น (1 คะแนน)</li>
+    </ul>
+    <p><b>ข้อ 22 (5 คะแนน)</b></p>
+    <ul>
+      <li>ด้านบวก: สร้างความภาคภูมิใจ สร้างรายได้ ช่วยเผยแพร่วัฒนธรรมสู่สากล (2 คะแนน)</li>
+      <li>ด้านลบ: การบิดเบือนหรือเข้าใจผิดเพื่อการค้า การสูญเสียความเป็นของแท้ (1 คะแนน)</li>
+      <li>แนวทางอนุรักษ์ที่เหมาะสม เช่น ให้ผู้รู้ในชุมชนเป็นผู้ถ่ายทอดความรู้ บันทึกข้อมูลเป็นเอกสารหรือวิดีโออย่างถูกต้อง (2 คะแนน)</li>
+    </ul>
+  </div>
+
+  <h2>การนำคะแนนไปใช้</h2>
+  <p>คะแนนข้อสอบนี้คือ 30 คะแนนของคะแนนปลายภาค ตามประมวลรายวิชา (คะแนนระหว่างภาค 60 คะแนน + ข้อสอบปลายภาค 30 คะแนน + บันทึกสะท้อนคิดและการมีส่วนร่วม 10 คะแนน = 100 คะแนน)</p>
+</div>
+
+<script>
+  function toggleAnswers() {
+    const k = document.getElementById("p-key");
+    const isOn = k.classList.contains("on");
+    document.querySelectorAll(".sheet").forEach(s => s.classList.remove("on"));
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.remove("on"));
+    if (!isOn) {
+      k.classList.add("on");
+      document.querySelector('.tabs button[data-p="key"]').classList.add("on");
+    } else {
+      document.getElementById("p-exam").classList.add("on");
+      document.querySelector('.tabs button[data-p="exam"]').classList.add("on");
+    }
+  }
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".sheet").forEach(s => s.classList.toggle("on", s.id === "p-" + b.dataset.p));
+  });
+</script>
+</body>
+</html>
